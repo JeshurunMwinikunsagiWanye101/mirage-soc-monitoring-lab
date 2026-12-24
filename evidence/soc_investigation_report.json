@@ -1,0 +1,923 @@
+{
+  "generated_at": "2026-12-24T03:14:48Z",
+  "analyst_identity": "Mirage \u2014 Cybersecurity Analyst | SOC Operations | Digital Forensics | Detection Engineering | DevSecOps | Application Security",
+  "scope": "Synthetic local lab telemetry only \u2014 no real customer or production data",
+  "incident_id": null,
+  "stats": {
+    "events": 36,
+    "raw_events": 36,
+    "alerts": 18,
+    "open_alerts": 16,
+    "critical": 10,
+    "high": 5,
+    "escalated": 0,
+    "closed": 2,
+    "incidents": 1,
+    "notes": 11,
+    "scenario_runs": 5,
+    "severity_breakdown": {
+      "CRITICAL": 10,
+      "HIGH": 5,
+      "LOW": 1,
+      "MEDIUM": 2
+    },
+    "status_breakdown": {
+      "CLOSED": 1,
+      "FALSE_POSITIVE": 1,
+      "IN_REVIEW": 2,
+      "NEW": 14
+    },
+    "top_rules": [
+      {
+        "rule_id": "RULE-END-005",
+        "rule_name": "Defense / Logging Configuration Change",
+        "mitre_technique": "T1562.001",
+        "n": 3
+      },
+      {
+        "rule_id": "RULE-NET-001",
+        "rule_name": "Suspicious Outbound Network Connection",
+        "mitre_technique": "T1041",
+        "n": 2
+      },
+      {
+        "rule_id": "RULE-END-001",
+        "rule_name": "Suspicious Process / Command Line Execution",
+        "mitre_technique": "T1059.001",
+        "n": 2
+      },
+      {
+        "rule_id": "RULE-AUTH-003",
+        "rule_name": "Odd-Hour Successful Logon",
+        "mitre_technique": "T1078",
+        "n": 2
+      },
+      {
+        "rule_id": "RULE-AUTH-001",
+        "rule_name": "Repeated Failed Authentication (Brute Force)",
+        "mitre_technique": "T1110.001",
+        "n": 2
+      },
+      {
+        "rule_id": "RULE-NET-002",
+        "rule_name": "Suspicious DNS Query (Sysmon 22)",
+        "mitre_technique": "T1071.004",
+        "n": 1
+      },
+      {
+        "rule_id": "RULE-END-006",
+        "rule_name": "Scheduled Task Creation (Low-Priority Baseline)",
+        "mitre_technique": "T1053.005",
+        "n": 1
+      },
+      {
+        "rule_id": "RULE-END-004",
+        "rule_name": "Special Privileges / Account Manipulation",
+        "mitre_technique": "T1098",
+        "n": 1
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "id": 17,
+      "fingerprint": "830d39b390b8655686802c2b",
+      "rule_id": "RULE-END-005",
+      "rule_name": "Defense / Logging Configuration Change",
+      "title": "Defense / Logging Configuration Change",
+      "severity": "CRITICAL",
+      "status": "NEW",
+      "mitre_technique": "T1562.001",
+      "mitre_tactic": "Defense Evasion",
+      "score": 4,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T12:26:00Z",
+      "last_seen": "2026-12-20T12:26:00Z",
+      "assigned_to": "",
+      "summary": "Audit policy or logging service modification (Security 4719, auditd_config, systemd service stop). | Entities: host=prod-web-01, user=lab_user",
+      "evidence_json": "[\"d1c8991a4e04f076088c72c39e99e138a11ec36bfe370e01b2029e608503b8a2\"]",
+      "notes": []
+    },
+    {
+      "id": 16,
+      "fingerprint": "82e45bbb60ce84676fdb73a2",
+      "rule_id": "RULE-END-005",
+      "rule_name": "Defense / Logging Configuration Change",
+      "title": "Defense / Logging Configuration Change",
+      "severity": "CRITICAL",
+      "status": "NEW",
+      "mitre_technique": "T1562.001",
+      "mitre_tactic": "Defense Evasion",
+      "score": 4,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T12:25:00Z",
+      "last_seen": "2026-12-20T12:25:00Z",
+      "assigned_to": "",
+      "summary": "Audit policy or logging service modification (Security 4719, auditd_config, systemd service stop). | Entities: host=prod-web-01",
+      "evidence_json": "[\"0ee5e207a8cc2a78c93c8d27fefefcdee1f554ff6fcf530bf246d89f7f7f920e\"]",
+      "notes": []
+    },
+    {
+      "id": 15,
+      "fingerprint": "a23d422bfae0c09ed397f832",
+      "rule_id": "RULE-AUTH-001",
+      "rule_name": "Repeated Failed Authentication (Brute Force)",
+      "title": "Repeated Failed Authentication (Brute Force)",
+      "severity": "CRITICAL",
+      "status": "IN_REVIEW",
+      "mitre_technique": "T1110.001",
+      "mitre_tactic": "Credential Access",
+      "score": 4,
+      "hit_count": 5,
+      "first_seen": "2026-12-20T12:22:00Z",
+      "last_seen": "2026-12-20T12:23:12Z",
+      "assigned_to": "Analyst L1 (Mirage)",
+      "summary": "Four or more failed logons for one account from one source within 15 minutes. | Entities: user=deploy, source_ip=203.0.113.44",
+      "evidence_json": "[\"966d191313743087c6bb241edbc5e4858b287824bf9267e3f6aee05782a7996a\", \"fdbf4d506e1fcd1b025f422ca2ec00253cee9631be1e023ba46e56b2651b7f9b\", \"804677e15d6f30a260411edd4585688184762cb7ac19adea7e361b5098b6ce3e\", \"aa955bfe3340347c2f74b8a61430f550b28fb95c29834dd2840f7b67ba05ff3d\", \"29dd7e06e0be1448e8d5e367ba6ec8f0a7e71e417d0c027eec961f3ecf853de2\"]",
+      "notes": [
+        {
+          "id": 1,
+          "alert_id": 15,
+          "analyst_id": null,
+          "analyst_name": "Analyst L1 (Mirage)",
+          "note": "Initial triage started for RULE-AUTH-001",
+          "evidence_link": "",
+          "created_at": "2026-12-24T03:14:48Z"
+        },
+        {
+          "id": 2,
+          "alert_id": 15,
+          "analyst_id": null,
+          "analyst_name": "Analyst L1 (Mirage)",
+          "note": "Verified 5 failed logons for svc_reports from 198.51.100.23 within 9 minutes; correlated with sshd failures. Escalating credential access attempt.",
+          "evidence_link": "evidence/soc_investigation_report.md",
+          "created_at": "2026-12-24T03:14:48Z"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "fingerprint": "5f9f4f3ba005a183290e3806",
+      "rule_id": "RULE-END-005",
+      "rule_name": "Defense / Logging Configuration Change",
+      "title": "Defense / Logging Configuration Change",
+      "severity": "CRITICAL",
+      "status": "NEW",
+      "mitre_technique": "T1562.001",
+      "mitre_tactic": "Defense Evasion",
+      "score": 5,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T11:13:00Z",
+      "last_seen": "2026-12-20T11:13:00Z",
+      "assigned_to": "",
+      "summary": "Audit policy or logging service modification (Security 4719, auditd_config, systemd service stop). | Entities: host=FIN-APP-01, user=Administrator",
+      "evidence_json": "[\"1256034b4753de3172331d8ce24d2c7d37d1bf0976346f3ee565a559900a419b\"]",
+      "notes": []
+    },
+    {
+      "id": 10,
+      "fingerprint": "ded34616f3a28cc2197eda8d",
+      "rule_id": "RULE-END-003",
+      "rule_name": "Service Creation / Persistence",
+      "title": "Service Creation / Persistence",
+      "severity": "CRITICAL",
+      "status": "NEW",
+      "mitre_technique": "T1543.003",
+      "mitre_tactic": "Persistence, Privilege Escalation",
+      "score": 5,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T11:11:30Z",
+      "last_seen": "2026-12-20T11:11:30Z",
+      "assigned_to": "",
+      "summary": "New Windows service or system service creation event (Security 4697, Sysmon 19, System 7045). | Entities: host=DC-LAB-01, user=Administrator, service=LabUpdateSvc",
+      "evidence_json": "[\"60c81acf14d17bc8b1911e20426aad3870c8c6de6ed562b5f847fc38bb0c29cc\"]",
+      "notes": []
+    },
+    {
+      "id": 9,
+      "fingerprint": "4944ad6a3c454c68b675a769",
+      "rule_id": "RULE-END-002",
+      "rule_name": "Registry Run Key Persistence (Sysmon 13)",
+      "title": "Registry Run Key Persistence (Sysmon 13)",
+      "severity": "CRITICAL",
+      "status": "CLOSED",
+      "mitre_technique": "T1547.001",
+      "mitre_tactic": "Persistence, Privilege Escalation",
+      "score": 6,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T11:10:00Z",
+      "last_seen": "2026-12-20T11:10:00Z",
+      "assigned_to": "Analyst L1 (Mirage)",
+      "summary": "Registry value written under Run or RunOnce startup keys. | Entities: host=DC-LAB-01, user=Administrator",
+      "evidence_json": "[\"071520290d7be13cb69b4d741e04efa95146b35c71fa5bfc305ad829fe8e1456\"]",
+      "notes": [
+        {
+          "id": 3,
+          "alert_id": 9,
+          "analyst_id": null,
+          "analyst_name": "Analyst L1 (Mirage)",
+          "note": "Initial triage started for RULE-END-002",
+          "evidence_link": "",
+          "created_at": "2026-12-24T03:14:48Z"
+        },
+        {
+          "id": 4,
+          "alert_id": 9,
+          "analyst_id": null,
+          "analyst_name": "Analyst L1 (Mirage)",
+          "note": "Sysmon 13 registry Run key write to HKCU\\...\\Run\\UpdateAgent confirmed on DC-LAB-01; persistence indicator. Escalated to L2 for containment review.",
+          "evidence_link": "evidence/soc_investigation_report.md",
+          "created_at": "2026-12-24T03:14:48Z"
+        },
+        {
+          "id": 5,
+          "alert_id": 9,
+          "analyst_id": null,
+          "analyst_name": "Analyst L1 (Mirage)",
+          "note": "Sysmon 13 registry Run key write to HKCU\\...\\Run\\UpdateAgent confirmed on DC-LAB-01; persistence indicator. Escalated to L2 for containment review.",
+          "evidence_link": "",
+          "created_at": "2026-12-24T03:14:48Z"
+        },
+        {
+          "id": 6,
+          "alert_id": 9,
+          "analyst_id": null,
+          "analyst_name": "SOC Lead (Mirage)",
+          "note": "L2 reviewed evidence; synthetic lab incident contained and closed.",
+          "evidence_link": "",
+          "created_at": "2026-12-24T03:14:48Z"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "fingerprint": "2d6b5448214741b892856bfb",
+      "rule_id": "RULE-END-001",
+      "rule_name": "Suspicious Process / Command Line Execution",
+      "title": "Suspicious Process / Command Line Execution",
+      "severity": "CRITICAL",
+      "status": "IN_REVIEW",
+      "mitre_technique": "T1059.001",
+      "mitre_tactic": "Execution",
+      "score": 4,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T10:05:00Z",
+      "last_seen": "2026-12-20T10:05:00Z",
+      "assigned_to": "Analyst L1 (Mirage)",
+      "summary": "Encoded PowerShell, credential discovery or local account enumeration command lines. | Entities: host=prod-web-01, user=lab_user",
+      "evidence_json": "[\"f3ba26ca52bf1ab87cb9313d073063b2df417d2e55035399b4e0c063d7d4600d\"]",
+      "notes": [
+        {
+          "id": 7,
+          "alert_id": 8,
+          "analyst_id": null,
+          "analyst_name": "Analyst L1 (Mirage)",
+          "note": "Initial triage started for RULE-END-001",
+          "evidence_link": "",
+          "created_at": "2026-12-24T03:14:48Z"
+        },
+        {
+          "id": 8,
+          "alert_id": 8,
+          "analyst_id": null,
+          "analyst_name": "Analyst L1 (Mirage)",
+          "note": "Encoded PowerShell command line observed via Sysmon 1 and Security 4688 on dev-ws-07. Reviewed process tree and parent; elevated to L2.",
+          "evidence_link": "evidence/soc_investigation_report.md",
+          "created_at": "2026-12-24T03:14:48Z"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "fingerprint": "388c4dd0d73eb27513c2e10a",
+      "rule_id": "RULE-AUTH-002",
+      "rule_name": "Password Spraying Across Accounts",
+      "title": "Password Spraying Across Accounts",
+      "severity": "CRITICAL",
+      "status": "NEW",
+      "mitre_technique": "T1110.003",
+      "mitre_tactic": "Credential Access",
+      "score": 4,
+      "hit_count": 4,
+      "first_seen": "2026-12-20T09:11:05Z",
+      "last_seen": "2026-12-20T09:12:12Z",
+      "assigned_to": "",
+      "summary": "One source produces failed logons against four or more distinct accounts. | Entities: source_ip=203.0.113.44, host=prod-web-01, distinct_accounts=4",
+      "evidence_json": "[\"b42702f70e18253643b7d415911f4974014bb7e02e234ef5f0ef418f06eb7778\", \"e419dad263b858e8ece4429633587d9101bed04008643fea542ebcd6ae71103e\", \"008e7dad8391128ec262fb0b2a8e9df61fb78e97016f0294003001f4103e8344\", \"64e8ce9f96c4696c2db599f3c2000f39fd4e3caf4786e417c036b3942af96083\"]",
+      "notes": []
+    },
+    {
+      "id": 1,
+      "fingerprint": "625bf0365d4554348b541e86",
+      "rule_id": "RULE-AUTH-001",
+      "rule_name": "Repeated Failed Authentication (Brute Force)",
+      "title": "Repeated Failed Authentication (Brute Force)",
+      "severity": "CRITICAL",
+      "status": "NEW",
+      "mitre_technique": "T1110.001",
+      "mitre_tactic": "Credential Access",
+      "score": 4,
+      "hit_count": 5,
+      "first_seen": "2026-12-20T09:10:02Z",
+      "last_seen": "2026-12-20T09:14:55Z",
+      "assigned_to": "",
+      "summary": "Four or more failed logons for one account from one source within 15 minutes. | Entities: user=svc_reports, source_ip=198.51.100.23 | Geos: Accra, GH",
+      "evidence_json": "[\"100dbe6a0f76639bfec7e4a7c755ab484befef4e6ad0cdb07e13fa18af890a73\", \"bf5cfe54e429a57bd1ee55c52d8fa4a041244b80c1c6471bb5ed3e9b02bcedc1\", \"ec32bdb1b74f35237730deb17dd5364edd797793240f16a861b6d6f05e7e3557\", \"c02bd6843dc232025924b8bc6d95c5a5aefeab2ec42175af1f93b04901876c71\", \"ea3f24cdd333028ef2fb4996d6770867f42bb4bdc419d37f59fab141a7cd31f2\"]",
+      "notes": []
+    },
+    {
+      "id": 5,
+      "fingerprint": "82a2c3b1a29a51efca9eee15",
+      "rule_id": "RULE-AUTH-004",
+      "rule_name": "Impossible Travel (Synthetic Geo)",
+      "title": "Impossible Travel (Synthetic Geo)",
+      "severity": "CRITICAL",
+      "status": "NEW",
+      "mitre_technique": "T1078",
+      "mitre_tactic": "Defense Evasion, Persistence, Privilege Escalation, Initial Access",
+      "score": 5,
+      "hit_count": 2,
+      "first_seen": "2026-12-20T02:12:00Z",
+      "last_seen": "2026-12-20T03:05:00Z",
+      "assigned_to": "",
+      "summary": "Same account authenticates from two different synthetic geolocations inside 2 hours. | Entities: user=svc_domain_admin, geo=London, UK | Geos: Accra, GH, London, UK",
+      "evidence_json": "[\"2659e2c8e7045a363e4e81e55b5d3910b920ac3455e295a65967439343a462d6\", \"c5e44448532b11005f0423c498b1983ffe5456a45b842a7e8991cc2a7f3f841d\"]",
+      "notes": []
+    },
+    {
+      "id": 18,
+      "fingerprint": "2cf459386109695f72063ddb",
+      "rule_id": "RULE-NET-001",
+      "rule_name": "Suspicious Outbound Network Connection",
+      "title": "Suspicious Outbound Network Connection",
+      "severity": "HIGH",
+      "status": "FALSE_POSITIVE",
+      "mitre_technique": "T1041",
+      "mitre_tactic": "Exfiltration",
+      "score": 3,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T12:27:00Z",
+      "last_seen": "2026-12-20T12:27:00Z",
+      "assigned_to": "Analyst L1 (Mirage)",
+      "summary": "Sysmon 3 or application network telemetry to a known suspicious lab IP or exfil port. | Entities: host=prod-web-01, user=svc_sync, dest_ip=203.0.113.44, dest_port=8443",
+      "evidence_json": "[\"61450b7824109fc796d95fdaa85eca8530f23a7ed955220237f94c612f1b3dc4\"]",
+      "notes": [
+        {
+          "id": 9,
+          "alert_id": 18,
+          "analyst_id": null,
+          "analyst_name": "Analyst L1 (Mirage)",
+          "note": "Initial triage started for RULE-NET-001",
+          "evidence_link": "",
+          "created_at": "2026-12-24T03:14:48Z"
+        },
+        {
+          "id": 10,
+          "alert_id": 18,
+          "analyst_id": null,
+          "analyst_name": "Analyst L1 (Mirage)",
+          "note": "Outbound connection to 10.10.0.10 on 8443 matched lab telemetry allowlist candidate; confirmed sanctioned internal lab service, classified false positive.",
+          "evidence_link": "evidence/soc_investigation_report.md",
+          "created_at": "2026-12-24T03:14:48Z"
+        },
+        {
+          "id": 11,
+          "alert_id": 18,
+          "analyst_id": null,
+          "analyst_name": "Analyst L1 (Mirage)",
+          "note": "Outbound connection to 10.10.0.10 on 8443 matched lab telemetry allowlist candidate; confirmed sanctioned internal lab service, classified false positive.",
+          "evidence_link": "",
+          "created_at": "2026-12-24T03:14:48Z"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "fingerprint": "0ca957ae2fa8312464c9d91f",
+      "rule_id": "RULE-END-001",
+      "rule_name": "Suspicious Process / Command Line Execution",
+      "title": "Suspicious Process / Command Line Execution",
+      "severity": "HIGH",
+      "status": "NEW",
+      "mitre_technique": "T1059.001",
+      "mitre_tactic": "Execution",
+      "score": 3,
+      "hit_count": 2,
+      "first_seen": "2026-12-20T10:02:11Z",
+      "last_seen": "2026-12-20T10:03:20Z",
+      "assigned_to": "",
+      "summary": "Encoded PowerShell, credential discovery or local account enumeration command lines. | Entities: host=dev-ws-07, user=lab_user",
+      "evidence_json": "[\"ef04fd9629a1bcf964d37c640d1c494e2160215078963ed65bf8217139fdaf70\", \"e5b934934e627b989ed3b6e839dddf11ff24eae9a1fe8f741851557b10d6415f\"]",
+      "notes": []
+    },
+    {
+      "id": 6,
+      "fingerprint": "4ffbba270c9d1392ecd8ad24",
+      "rule_id": "RULE-END-004",
+      "rule_name": "Special Privileges / Account Manipulation",
+      "title": "Special Privileges / Account Manipulation",
+      "severity": "HIGH",
+      "status": "NEW",
+      "mitre_technique": "T1098",
+      "mitre_tactic": "Persistence, Privilege Escalation",
+      "score": 4,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T03:07:10Z",
+      "last_seen": "2026-12-20T03:07:10Z",
+      "assigned_to": "",
+      "summary": "Special privileges assigned (4672), local account created (4720) or Linux audit identity change. | Entities: host=DC-LAB-01, user=svc_domain_admin",
+      "evidence_json": "[\"73d06939676a77c43b6baa97a72271c1bf11af645ff80382750da84eada1152a\"]",
+      "notes": []
+    },
+    {
+      "id": 4,
+      "fingerprint": "26e457b32eba84acb527b70e",
+      "rule_id": "RULE-AUTH-003",
+      "rule_name": "Odd-Hour Successful Logon",
+      "title": "Odd-Hour Successful Logon",
+      "severity": "HIGH",
+      "status": "NEW",
+      "mitre_technique": "T1078",
+      "mitre_tactic": "Defense Evasion, Persistence, Privilege Escalation, Initial Access",
+      "score": 4,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T03:05:00Z",
+      "last_seen": "2026-12-20T03:05:00Z",
+      "assigned_to": "",
+      "summary": "Successful interactive authentication outside the lab baseline hours. | Entities: user=svc_domain_admin, host=FIN-APP-01 | Geos: London, UK",
+      "evidence_json": "[\"2659e2c8e7045a363e4e81e55b5d3910b920ac3455e295a65967439343a462d6\"]",
+      "notes": []
+    },
+    {
+      "id": 3,
+      "fingerprint": "765fbc793e6a19fe2a4c0895",
+      "rule_id": "RULE-AUTH-003",
+      "rule_name": "Odd-Hour Successful Logon",
+      "title": "Odd-Hour Successful Logon",
+      "severity": "HIGH",
+      "status": "NEW",
+      "mitre_technique": "T1078",
+      "mitre_tactic": "Defense Evasion, Persistence, Privilege Escalation, Initial Access",
+      "score": 4,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T02:12:00Z",
+      "last_seen": "2026-12-20T02:12:00Z",
+      "assigned_to": "",
+      "summary": "Successful interactive authentication outside the lab baseline hours. | Entities: user=svc_domain_admin, host=DC-LAB-01 | Geos: Accra, GH",
+      "evidence_json": "[\"c5e44448532b11005f0423c498b1983ffe5456a45b842a7e8991cc2a7f3f841d\"]",
+      "notes": []
+    },
+    {
+      "id": 14,
+      "fingerprint": "41eae39abd3624c57bbda208",
+      "rule_id": "RULE-NET-002",
+      "rule_name": "Suspicious DNS Query (Sysmon 22)",
+      "title": "Suspicious DNS Query (Sysmon 22)",
+      "severity": "MEDIUM",
+      "status": "NEW",
+      "mitre_technique": "T1071.004",
+      "mitre_tactic": "Command and Control",
+      "score": 2,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T12:20:45Z",
+      "last_seen": "2026-12-20T12:20:45Z",
+      "assigned_to": "",
+      "summary": "DNS query to synthetic beacon / suspicious domain pattern. | Entities: host=dev-ws-07, user=lab_user, query=sync-update.beacon-lab.example",
+      "evidence_json": "[\"76895f47a9dc49cfc4c8cce8c795e4b8db12375b837bf9d26f6390f2dcc39433\"]",
+      "notes": []
+    },
+    {
+      "id": 13,
+      "fingerprint": "93946c4d2b43dbb1e7ed2dd1",
+      "rule_id": "RULE-NET-001",
+      "rule_name": "Suspicious Outbound Network Connection",
+      "title": "Suspicious Outbound Network Connection",
+      "severity": "MEDIUM",
+      "status": "NEW",
+      "mitre_technique": "T1041",
+      "mitre_tactic": "Exfiltration",
+      "score": 2,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T12:20:00Z",
+      "last_seen": "2026-12-20T12:20:00Z",
+      "assigned_to": "",
+      "summary": "Sysmon 3 or application network telemetry to a known suspicious lab IP or exfil port. | Entities: host=dev-ws-07, user=lab_user, dest_ip=198.51.100.77, dest_port=4444",
+      "evidence_json": "[\"1aa61e418ba23107093268a2ae057baca45666e8722b2a2358848f638cd35daa\"]",
+      "notes": []
+    },
+    {
+      "id": 12,
+      "fingerprint": "da506329b13e76d6875662d2",
+      "rule_id": "RULE-END-006",
+      "rule_name": "Scheduled Task Creation (Low-Priority Baseline)",
+      "title": "Scheduled Task Creation (Low-Priority Baseline)",
+      "severity": "LOW",
+      "status": "NEW",
+      "mitre_technique": "T1053.005",
+      "mitre_tactic": "Execution, Persistence, Privilege Escalation",
+      "score": 1,
+      "hit_count": 1,
+      "first_seen": "2026-12-20T11:14:20Z",
+      "last_seen": "2026-12-20T11:14:20Z",
+      "assigned_to": "",
+      "summary": "Security 4698 scheduled task creation recorded for baseline review. | Entities: host=dev-ws-07, user=lab_user",
+      "evidence_json": "[\"105a706155cbb88b962468e5e9878e833ea87550862f4bd45cd7b1de6a1801bd\"]",
+      "notes": []
+    }
+  ],
+  "incidents": [
+    {
+      "id": 1,
+      "title": "INC: Synthetic registry Run-key persistence on DC-LAB-01",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "lead_analyst_id": null,
+      "lead_analyst_name": "Analyst L1 (Mirage)",
+      "summary": "Controlled synthetic telemetry showed Sysmon 13 registry Run key modification and subsequent service/audit changes on DC-LAB-01. Correlated with suspicious PowerShell execution and outbound beacon telemetry in the lab dataset.",
+      "impact": "Synthetic lab domain controller flagged for persistence-like activity; no real systems affected.",
+      "containment": "Lab endpoint isolated in scenario narrative; alert escalated to L2 and closed after review.",
+      "mitre_techniques": "[\"T1041\", \"T1059.001\", \"T1110.001\", \"T1547.001\"]",
+      "created_at": "2026-12-24T03:14:48Z",
+      "updated_at": "2026-12-24T03:14:48Z",
+      "linked_alerts": [
+        8,
+        9,
+        15,
+        18
+      ]
+    }
+  ],
+  "mitre_coverage": [
+    {
+      "technique": "T1110.001",
+      "name": "Brute Force: Password Guessing",
+      "tactic": "Credential Access",
+      "rules": [
+        "RULE-AUTH-001"
+      ],
+      "alert_count": 2,
+      "open_count": 2,
+      "total_hits": 10,
+      "observed": true
+    },
+    {
+      "technique": "T1110.003",
+      "name": "Brute Force: Password Spraying",
+      "tactic": "Credential Access",
+      "rules": [
+        "RULE-AUTH-002"
+      ],
+      "alert_count": 1,
+      "open_count": 1,
+      "total_hits": 4,
+      "observed": true
+    },
+    {
+      "technique": "T1078",
+      "name": "Valid Accounts",
+      "tactic": "Defense Evasion, Persistence, Privilege Escalation, Initial Access",
+      "rules": [
+        "RULE-AUTH-003",
+        "RULE-AUTH-004"
+      ],
+      "alert_count": 3,
+      "open_count": 3,
+      "total_hits": 4,
+      "observed": true
+    },
+    {
+      "technique": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "tactic": "Execution",
+      "rules": [
+        "RULE-END-001"
+      ],
+      "alert_count": 2,
+      "open_count": 2,
+      "total_hits": 3,
+      "observed": true
+    },
+    {
+      "technique": "T1059.004",
+      "name": "Command and Scripting Interpreter: Unix Shell",
+      "tactic": "Execution",
+      "rules": [],
+      "alert_count": 0,
+      "open_count": 0,
+      "total_hits": 0,
+      "observed": false
+    },
+    {
+      "technique": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "tactic": "Persistence, Privilege Escalation",
+      "rules": [
+        "RULE-END-002"
+      ],
+      "alert_count": 1,
+      "open_count": 0,
+      "total_hits": 1,
+      "observed": true
+    },
+    {
+      "technique": "T1543.003",
+      "name": "Create or Modify System Process: Windows Service",
+      "tactic": "Persistence, Privilege Escalation",
+      "rules": [
+        "RULE-END-003"
+      ],
+      "alert_count": 1,
+      "open_count": 1,
+      "total_hits": 1,
+      "observed": true
+    },
+    {
+      "technique": "T1098",
+      "name": "Account Manipulation",
+      "tactic": "Persistence, Privilege Escalation",
+      "rules": [
+        "RULE-END-004"
+      ],
+      "alert_count": 1,
+      "open_count": 1,
+      "total_hits": 1,
+      "observed": true
+    },
+    {
+      "technique": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "tactic": "Exfiltration",
+      "rules": [
+        "RULE-NET-001"
+      ],
+      "alert_count": 2,
+      "open_count": 1,
+      "total_hits": 2,
+      "observed": true
+    },
+    {
+      "technique": "T1071.004",
+      "name": "Application Layer Protocol: DNS",
+      "tactic": "Command and Control",
+      "rules": [
+        "RULE-NET-002"
+      ],
+      "alert_count": 1,
+      "open_count": 1,
+      "total_hits": 1,
+      "observed": true
+    },
+    {
+      "technique": "T1562.001",
+      "name": "Impair Defenses: Disable or Modify Tools",
+      "tactic": "Defense Evasion",
+      "rules": [
+        "RULE-END-005"
+      ],
+      "alert_count": 3,
+      "open_count": 3,
+      "total_hits": 3,
+      "observed": true
+    },
+    {
+      "technique": "T1053.005",
+      "name": "Scheduled Task/Job: Scheduled Task",
+      "tactic": "Execution, Persistence, Privilege Escalation",
+      "rules": [
+        "RULE-END-006"
+      ],
+      "alert_count": 1,
+      "open_count": 1,
+      "total_hits": 1,
+      "observed": true
+    }
+  ],
+  "audit_tail": [
+    {
+      "id": 28,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "incident_created",
+      "target_type": "incident",
+      "target_id": "1",
+      "detail_json": "{\"alert_ids\": [15, 9, 8, 18]}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 27,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "note_added",
+      "target_type": "alert",
+      "target_id": "18",
+      "detail_json": "{\"evidence_link\": \"\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 26,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "status_FALSE_POSITIVE",
+      "target_type": "alert",
+      "target_id": "18",
+      "detail_json": "{\"note\": \"Outbound connection to 10.10.0.10 on 8443 matched lab telemetry allowlist candidate; confirmed sanctioned internal lab service, classified false positive.\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 25,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "note_added",
+      "target_type": "alert",
+      "target_id": "18",
+      "detail_json": "{\"evidence_link\": \"evidence/soc_investigation_report.md\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 24,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "alert_assigned",
+      "target_type": "alert",
+      "target_id": "18",
+      "detail_json": "{\"assignee\": \"Analyst L1 (Mirage)\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 23,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "note_added",
+      "target_type": "alert",
+      "target_id": "18",
+      "detail_json": "{\"evidence_link\": \"\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 22,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "status_IN_REVIEW",
+      "target_type": "alert",
+      "target_id": "18",
+      "detail_json": "{\"note\": \"Initial triage started for RULE-NET-001\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 21,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "note_added",
+      "target_type": "alert",
+      "target_id": "8",
+      "detail_json": "{\"evidence_link\": \"evidence/soc_investigation_report.md\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 20,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "alert_assigned",
+      "target_type": "alert",
+      "target_id": "8",
+      "detail_json": "{\"assignee\": \"Analyst L1 (Mirage)\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 19,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "note_added",
+      "target_type": "alert",
+      "target_id": "8",
+      "detail_json": "{\"evidence_link\": \"\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 18,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "status_IN_REVIEW",
+      "target_type": "alert",
+      "target_id": "8",
+      "detail_json": "{\"note\": \"Initial triage started for RULE-END-001\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 17,
+      "actor": "SOC Lead (Mirage)",
+      "action": "note_added",
+      "target_type": "alert",
+      "target_id": "9",
+      "detail_json": "{\"evidence_link\": \"\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 16,
+      "actor": "SOC Lead (Mirage)",
+      "action": "status_CLOSED",
+      "target_type": "alert",
+      "target_id": "9",
+      "detail_json": "{\"note\": \"L2 reviewed evidence; synthetic lab incident contained and closed.\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 15,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "note_added",
+      "target_type": "alert",
+      "target_id": "9",
+      "detail_json": "{\"evidence_link\": \"\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 14,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "status_ESCALATED",
+      "target_type": "alert",
+      "target_id": "9",
+      "detail_json": "{\"note\": \"Sysmon 13 registry Run key write to HKCU\\\\...\\\\Run\\\\UpdateAgent confirmed on DC-LAB-01; persistence indicator. Escalated to L2 for containment review.\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 13,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "note_added",
+      "target_type": "alert",
+      "target_id": "9",
+      "detail_json": "{\"evidence_link\": \"evidence/soc_investigation_report.md\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 12,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "alert_assigned",
+      "target_type": "alert",
+      "target_id": "9",
+      "detail_json": "{\"assignee\": \"Analyst L1 (Mirage)\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 11,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "note_added",
+      "target_type": "alert",
+      "target_id": "9",
+      "detail_json": "{\"evidence_link\": \"\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 10,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "status_IN_REVIEW",
+      "target_type": "alert",
+      "target_id": "9",
+      "detail_json": "{\"note\": \"Initial triage started for RULE-END-002\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 9,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "note_added",
+      "target_type": "alert",
+      "target_id": "15",
+      "detail_json": "{\"evidence_link\": \"evidence/soc_investigation_report.md\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 8,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "alert_assigned",
+      "target_type": "alert",
+      "target_id": "15",
+      "detail_json": "{\"assignee\": \"Analyst L1 (Mirage)\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 7,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "note_added",
+      "target_type": "alert",
+      "target_id": "15",
+      "detail_json": "{\"evidence_link\": \"\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 6,
+      "actor": "Analyst L1 (Mirage)",
+      "action": "status_IN_REVIEW",
+      "target_type": "alert",
+      "target_id": "15",
+      "detail_json": "{\"note\": \"Initial triage started for RULE-AUTH-001\"}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 5,
+      "actor": "system",
+      "action": "scenario_run",
+      "target_type": "scenario",
+      "target_id": "unusual_network_activity",
+      "detail_json": "{\"parsed\": 13, \"inserted\": 13, \"alerts_created\": 6, \"alerts_updated\": 1, \"fired_rules\": [\"RULE-AUTH-001\", \"RULE-END-005\", \"RULE-NET-001\", \"RULE-NET-002\"]}",
+      "created_at": "2026-12-24T03:14:48Z"
+    },
+    {
+      "id": 4,
+      "actor": "system",
+      "action": "scenario_run",
+      "target_type": "scenario",
+      "target_id": "system_config_change",
+      "detail_json": "{\"parsed\": 4, \"inserted\": 4, \"alerts_created\": 4, \"alerts_updated\": 0, \"fired_rules\": [\"RULE-END-002\", \"RULE-END-003\", \"RULE-END-005\", \"RULE-END-006\"]}",
+      "created_at": "2026-12-24T03:14:48Z"
+    }
+  ],
+  "detection_rule_count": 12
+}
