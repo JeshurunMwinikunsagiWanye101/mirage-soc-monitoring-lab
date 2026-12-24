@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Triage Alert #{{ alert.id }} — Mirage SOC Lab{% endblock %}
+{% block content %}
+<h1>Alert #{{ alert.id }} — {{ alert.title }}</h1>
+<p class="sub">
+  <span class="badge {{ alert.severity }}">{{ alert.severity }}</span>
+  <span class="badge {{ alert.status }}">{{ alert.status }}</span>
+  <code>{{ alert.rule_id }}</code> · MITRE {{ alert.mitre_technique }} ({{ mitre.name }}) ·
+  {{ alert.first_seen }} → {{ alert.last_seen }} · {{ alert.hit_count }} hits · score {{ alert.score }}
+</p>
+
+<div id="triage-msg"></div>
+{% if not principal %}<div class="msg err">Read-only mode: sign in as an analyst to perform triage actions.</div>{% endif %}
+
+<div class="grid cols">
+  <div>
+    <div class="card">
+      <h2 style="margin-top:0">Detection Summary</h2>
+      <p>{{ alert.summary }}</p>
+      <p class="muted">Fingerprint: <code>{{ alert.fingerprint }}</code> · Tactic: {{ alert.mitre_tactic }} · Assigned to: <strong>{{ alert.assigned_to or 'unassigned' }}</strong></p>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h2 style="margin-top:0">Supporting Normalized Evidence ({{ evidence_events | length }})</h2>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Occurred</th><th>Platform</th><th>Event</th><th>Host</th><th>User</th><th>Source IP</th><th>Dest</th><th>Message / Command</th></tr></thead>
+        <tbody>
+          {% for e in evidence_events %}
+          <tr>
+            <td class="muted">{{ e.occurred_at }}</td><td>{{ e.platform }}</td><td><code>{{ e.event_id }}</code></td>
+            <td>{{ e.host }}</td><td>{{ e.user or '—' }}</td><td>{{ e.source_ip or '—' }}</td>
+            <td>{{ e.dest_ip }}{% if e.dest_port %}:{{ e.dest_port }}{% endif %}</td>
+            <td>{{ (e.command_line or e.message)[:220] }}</td>
+          </tr>
+          {% else %}<tr><td colspan="8" class="muted">No correlated event rows found.</td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h2 style="margin-top:0">Investigation Notes &amp; Evidence Links ({{ notes | length }})</h2>
+      {% for n in notes %}
+      <div class="note"><strong>{{ n.analyst_name }}</strong> <span class="muted">{{ n.created_at }}</span>
+        <div>{{ n.note }}</div>
+        {% if n.evidence_link %}<div class="muted">Evidence: <a href="{{ n.evidence_link }}">{{ n.evidence_link }}</a></div>{% endif %}
+      </div>
+      {% else %}<p class="muted">No notes yet. Document your triage rationale below.</p>{% endfor %}
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2 style="margin-top:0">Triage Actions (SOC L1)</h2>
+      {% if principal %}
+      <label class="muted" style="font-size:.78rem">Justification / investigation note</label>
+      <textarea id="triage-note" placeholder="Describe verification steps, evidence reviewed and rationale…"></textarea>
+      <div class="form-row" style="margin-top:.6rem">
+        <button class="btn" onclick="triage('IN_REVIEW')">Start Review</button>
+        <button class="btn" onclick="triage('ESCALATED')">Escalate (L2)</button>
+        <button class="btn" onclick="triage('FALSE_POSITIVE')">False Positive</button>
+        <button class="btn" onclick="triage('CLOSED')">Close</button>
+      </div>
+      <hr style="border-color:var(--line)">
+      <div class="form-row">
+        <label>Assign analyst<input id="assignee" value="{{ alert.assigned_to }}" placeholder="Analyst name" maxlength="64"></label>
+        <button class="btn" onclick="assign()">Assign</button>
+      </div>
+      <div class="form-row">
+        <label>Evidence link (evidence/… or URL)<input id="evidence-link" placeholder="evidence/soc_investigation_report.md" maxlength="500"></label>
+      </div>
+      <button class="btn" onclick="addNote()">Add Investigation Note</button>
+      {% else %}<p class="muted"><a href="/login">Sign in</a> to unlock triage controls.</p>{% endif %}
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h2 style="margin-top:0">Document Incident</h2>
+      {% if principal %}
+      <label class="muted" style="font-size:.78rem">Incident title</label>
+      <input id="inc-title" style="width:100%" value="INC: {{ alert.rule_name }}" maxlength="256">
+      <label class="muted" style="font-size:.78rem">Summary / impact / containment</label>
+      <textarea id="inc-summary" placeholder="What happened, affected assets and verification outcome"></textarea>
+      <input id="inc-impact" style="width:100%;margin-top:.4rem" placeholder="Impact assessment" maxlength="4000">
+      <input id="inc-containment" style="width:100%;margin-top:.4rem" placeholder="Containment / remediation" maxlength="4000">
+      <button class="btn" style="margin-top:.6rem" onclick="createIncident()">Create Incident from Alert #{{ alert.id }}</button>
+      {% else %}<p class="muted">Analyst login required.</p>{% endif %}
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h2 style="margin-top:0">Reports</h2>
+      <p class="muted">Generated live from SQLite triage data:</p>
+      <p><a href="/api/reports/md">Markdown</a> · <a href="/api/reports/html">HTML</a> · <a href="/api/reports/json">JSON</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const ALERT_ID = {{ alert.id }};
+function show(msg, isErr) {
+  const box = document.getElementById('triage-msg');
+  box.innerHTML = '<div class="msg ' + (isErr ? 'err' : '') + '">' + msg.replace(/</g,'&lt;') + '</div>';
+}
+async function triage(status) {
+  try {
+    await socFetch('/api/alerts/' + ALERT_ID + '/triage', {method:'POST', body: JSON.stringify({
+      status, note: document.getElementById('triage-note').value
+    })});
+    show('Status updated to ' + status, false); location.reload();
+  } catch (e) { show(e.message, true); }
+}
+async function assign() {
+  try {
+    await socFetch('/api/alerts/' + ALERT_ID + '/assign', {method:'POST', body: JSON.stringify({
+      assignee: document.getElementById('assignee').value
+    })});
+    show('Assignment updated', false); location.reload();
+  } catch (e) { show(e.message, true); }
+}
+async function addNote() {
+  try {
+    await socFetch('/api/alerts/' + ALERT_ID + '/notes', {method:'POST', body: JSON.stringify({
+      note: document.getElementById('triage-note').value,
+      evidence_link: document.getElementById('evidence-link').value
+    })});
+    show('Note saved', false); location.reload();
+  } catch (e) { show(e.message, true); }
+}
+async function createIncident() {
+  try {
+    const r = await socFetch('/api/incidents', {method:'POST', body: JSON.stringify({
+      title: document.getElementById('inc-title').value,
+      summary: document.getElementById('inc-summary').value,
+      impact: document.getElementById('inc-impact').value,
+      containment: document.getElementById('inc-containment').value,
+      alert_ids: [ALERT_ID]
+    })});
+    show('Created incident #' + r.incident.id, false);
+  } catch (e) { show(e.message, true); }
+}
+</script>
+{% endblock %}

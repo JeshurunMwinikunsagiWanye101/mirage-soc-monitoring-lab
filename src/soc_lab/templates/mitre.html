@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}MITRE ATT&CK Coverage — Mirage SOC Lab{% endblock %}
+{% block content %}
+<h1>MITRE ATT&CK Coverage</h1>
+<p class="sub">Techniques mapped from <code>config/detections.yaml</code> with observed alert counts from SQLite</p>
+<div class="card">
+<table>
+  <thead><tr><th>Technique</th><th>Name</th><th>Tactic</th><th>Configured Rules</th><th>Alerts</th><th>Open</th><th>Total Hits</th><th>Observed</th></tr></thead>
+  <tbody>
+    {% for row in coverage %}
+    <tr>
+      <td><code>{{ row.technique }}</code></td>
+      <td>{{ row.name }}</td>
+      <td class="muted">{{ row.tactic }}</td>
+      <td>{% for r in row.rules %}<code>{{ r }}</code>{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
+      <td>{{ row.alert_count }}</td><td>{{ row.open_count }}</td><td>{{ row.total_hits }}</td>
+      <td>{% if row.observed %}<span class="badge CLOSED">OBSERVED</span>{% else %}<span class="muted">Not yet</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

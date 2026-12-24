@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Incidents — Mirage SOC Lab{% endblock %}
+{% block content %}
+<h1>Incident Documentation</h1>
+<p class="sub">Created from triaged alerts via the SOC L1 workflow · {{ incidents | length }} incident records</p>
+<div id="inc-msg"></div>
+{% if principal %}
+<div class="card" style="margin-bottom:1rem">
+  <h2 style="margin-top:0">Create Incident from Alert</h2>
+  <div class="form-row">
+    <label>Alert<select id="inc-alert">
+      {% for a in alerts %}<option value="{{ a.id }}">#{{ a.id }} {{ a.severity }} — {{ a.title }}</option>{% endfor %}
+    </select></label>
+    <label>Title<input id="inc-title" placeholder="INC: suspicious authentication burst" maxlength="256"></label>
+  </div>
+  <textarea id="inc-summary" placeholder="Incident summary, investigation findings and evidence"></textarea>
+  <div class="form-row" style="margin-top:.5rem">
+    <label>Impact<input id="inc-impact" placeholder="Assessed impact" maxlength="4000"></label>
+    <label>Containment<input id="inc-containment" placeholder="Actions taken" maxlength="4000"></label>
+    <button class="btn" onclick="createIncident()">Create</button>
+  </div>
+</div>
+{% endif %}
+{% for i in incidents %}
+<div class="card" style="margin-bottom:1rem">
+  <h2 style="margin-top:0">INC-{{ '%03d' % i.id }} — {{ i.title }} <span class="badge {{ i.severity }}">{{ i.severity }}</span> <span class="badge NEW">{{ i.status }}</span></h2>
+  <p>{{ i.summary }}</p>
+  <p class="muted">
+    Lead: {{ i.lead_analyst_name or 'unassigned' }} · Created: {{ i.created_at }} ·
+    Linked alerts: {% for a in i.linked_alerts %}<a href="/alerts/{{ a }}">#{{ a }}</a>{% if not loop.last %}, {% endif %}{% else %}none{% endfor %} ·
+    MITRE: {{ i.mitre_techniques }}
+  </p>
+  <p><strong>Impact:</strong> {{ i.impact or 'not recorded' }}<br><strong>Containment:</strong> {{ i.containment or 'not recorded' }}</p>
+</div>
+{% else %}<div class="card"><p class="muted">No incident documentation yet.</p></div>{% endfor %}
+{% endblock %}
+{% block scripts %}
+<script>
+async function createIncident() {
+  const box = document.getElementById('inc-msg');
+  try {
+    const r = await socFetch('/api/incidents', {method:'POST', body: JSON.stringify({
+      alert_ids: [parseInt(document.getElementById('inc-alert').value, 10)],
+      title: document.getElementById('inc-title').value,
+      summary: document.getElementById('inc-summary').value,
+      impact: document.getElementById('inc-impact').value,
+      containment: document.getElementById('inc-containment').value
+    })});
+    box.innerHTML = '<div class="msg">Created INC-' + r.incident.id + '</div>'; location.reload();
+  } catch (e) { box.innerHTML = '<div class="msg err">' + e.message.replace(/</g,'&lt;') + '</div>'; }
+}
+</script>
+{% endblock %}

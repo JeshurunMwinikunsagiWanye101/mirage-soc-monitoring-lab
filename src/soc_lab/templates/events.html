@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Normalized Events — Mirage SOC Lab{% endblock %}
+{% block content %}
+<h1>Normalized Event Explorer</h1>
+<p class="sub">{{ total }} normalized events in SQLite · common schema across Windows, Linux and application telemetry</p>
+<form method="get" action="/events" class="form-row">
+  <label>Search<input name="q" value="{{ q }}" placeholder="event ID, user, host, message" maxlength="100"></label>
+  <button class="btn" type="submit">Filter</button>
+</form>
+<div class="card" style="overflow-x:auto"><table>
+  <thead><tr><th>Occurred</th><th>Platform</th><th>Source</th><th>Event ID</th><th>Host</th><th>User</th><th>Src IP</th><th>Dest</th><th>Message / Command</th></tr></thead>
+  <tbody>
+    {% for e in events %}
+    <tr>
+      <td class="muted">{{ e.occurred_at }}</td><td>{{ e.platform }}</td><td>{{ e.log_source }}</td>
+      <td><code>{{ e.event_id }}</code></td><td>{{ e.host }}</td><td>{{ e.user or '—' }}</td>
+      <td>{{ e.source_ip or '—' }}</td><td>{{ e.dest_ip }}{% if e.dest_port %}:{{ e.dest_port }}{% endif %}</td>
+      <td>{{ (e.command_line or e.message)[:200] }}</td>
+    </tr>
+    {% else %}<tr><td colspan="9" class="muted">No events found. Run the demo or ingest synthetic logs.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

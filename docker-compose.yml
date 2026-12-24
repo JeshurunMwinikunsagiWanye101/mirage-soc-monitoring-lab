@@ -1,0 +1,69 @@
+# Enterprise-style lab orchestration REFERENCE (statically validated only).
+# Docker daemon was NOT running in the build environment; no images were built
+# and no containers were executed locally. For local lab use, run directly with
+# Python + SQLite as documented in docs/SETUP.md.
+version: "3.9"
+
+services:
+  wazuh-indexer:
+    image: wazuh/wazuh-indexer:4.9.2
+    container_name: mirage-wazuh-indexer
+    environment:
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+      - discovery.type=single-node
+      - plugins.security.disabled=true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - wazuh-indexer-data:/var/lib/wazuh-indexer
+    networks: [soc-lab]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  wazuh-manager:
+    image: wazuh/wazuh-manager:4.9.2
+    container_name: mirage-wazuh-manager
+    depends_on: [wazuh-indexer]
+    environment:
+      - INDEXER_URL=https://wazuh-indexer:9200
+    volumes:
+      - wazuh-manager-data:/var/ossec/data
+    networks: [soc-lab]
+
+  wazuh-dashboard:
+    image: wazuh/wazuh-dashboard:4.9.2
+    container_name: mirage-wazuh-dashboard
+    depends_on: [wazuh-indexer]
+    ports:
+      - "5601:5601"
+    environment:
+      - OPENSEARCH_HOSTS=https://wazuh-indexer:9200
+    networks: [soc-lab]
+
+  soc-lab-api:
+    build: .
+    container_name: mirage-soc-lab-api
+    depends_on: [wazuh-indexer]
+    ports:
+      - "8000:8000"
+    environment:
+      - SOC_LAB_API_TOKEN=${SOC_LAB_API_TOKEN:-}
+      - SOC_LAB_ADMIN_USERNAME=${SOC_LAB_ADMIN_USERNAME:-}
+      - SOC_LAB_ADMIN_PASSWORD=${SOC_LAB_ADMIN_PASSWORD:-}
+    volumes:
+      - ./data:/app/data
+      - ./evidence:/app/evidence
+    networks: [soc-lab]
+
+volumes:
+  wazuh-indexer-data:
+  wazuh-manager-data:
+
+networks:
+  soc-lab:
+    driver: bridge

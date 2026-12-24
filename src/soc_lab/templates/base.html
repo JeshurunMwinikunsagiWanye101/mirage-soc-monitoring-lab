@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mirage SOC Lab{% endblock %}</title>
+  <style>
+    :root { --bg:#0b1220; --panel:#131d2e; --line:#25344b; --text:#e6edf7; --muted:#93a4bc;
+            --accent:#38bdf8; --crit:#ef4444; --critical:#ef4444; --high:#f97316; --medium:#eab308; --low:#22c55e; --ok:#10b981; }
+    * { box-sizing:border-box }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text) }
+    a { color:var(--accent); text-decoration:none }
+    a:hover { text-decoration:underline }
+    .topbar { background:#0f1729; border-bottom:1px solid var(--line); padding:.8rem 1.5rem;
+              display:flex; flex-wrap:wrap; align-items:center; gap:1rem }
+    .brand { font-weight:700; letter-spacing:.02em; font-size:1.05rem }
+    .brand span { color:var(--accent) }
+    nav { display:flex; flex-wrap:wrap; gap:.85rem; font-size:.9rem }
+    .user { margin-left:auto; font-size:.85rem; color:var(--muted) }
+    .wrap { max-width:1280px; margin:0 auto; padding:1.5rem }
+    h1 { font-size:1.5rem; margin:0 0 .25rem }
+    h2 { font-size:1.05rem; margin:1.5rem 0 .7rem; color:#cbd5e1 }
+    .sub { color:var(--muted); font-size:.85rem; margin-bottom:1.2rem }
+    .grid { display:grid; gap:1rem }
+    .kpis { grid-template-columns:repeat(auto-fit,minmax(150px,1fr)) }
+    .cols { grid-template-columns:2fr 1fr }
+    @media(max-width:900px){ .cols { grid-template-columns:1fr } }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:1rem }
+    .kpi .label { color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.06em }
+    .kpi .value { font-size:1.75rem; font-weight:700; margin-top:.25rem }
+    table { width:100%; border-collapse:collapse; font-size:.85rem }
+    th,td { padding:.55rem .6rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top }
+    th { color:var(--muted); font-weight:600; font-size:.75rem; text-transform:uppercase }
+    tr:hover td { background:#172338 }
+    code { background:#0b1220; padding:.12rem .35rem; border-radius:4px; font-size:.82rem }
+    .badge { display:inline-block; padding:.15rem .5rem; border-radius:999px; font-size:.72rem; font-weight:700; letter-spacing:.03em }
+    .CRITICAL { background:#4c1118; color:#fca5a5 } .HIGH { background:#4a2810; color:#fdba74 }
+    .MEDIUM { background:#42360c; color:#fde047 } .LOW { background:#103523; color:#86efac }
+    .NEW { background:#1d3557; color:#93c5fd } .IN_REVIEW { background:#3b2d5e; color:#c4b5fd }
+    .ESCALATED { background:#4c1118; color:#fca5a5 } .FALSE_POSITIVE { background:#263241; color:#cbd5e1 }
+    .CLOSED { background:#103523; color:#86efac }
+    .btn { background:#1e3a5f; color:#e6edf7; border:1px solid #2c5282; border-radius:6px;
+           padding:.45rem .8rem; font-size:.85rem; cursor:pointer }
+    .btn:hover { background:#244b78 }
+    .btn-danger { background:#4c1118; border-color:#7f1d1d }
+    input,select,textarea { background:#0b1220; color:var(--text); border:1px solid var(--line);
+                            border-radius:6px; padding:.45rem .6rem; font:inherit; font-size:.85rem }
+    textarea { width:100%; min-height:75px }
+    .form-row { display:flex; flex-wrap:wrap; gap:.6rem; align-items:end; margin-bottom:1rem }
+    .form-row label { display:flex; flex-direction:column; gap:.25rem; font-size:.78rem; color:var(--muted) }
+    .msg { padding:.6rem .8rem; border-radius:6px; margin:.6rem 0; font-size:.85rem; background:#123524; color:#a7f3d0 }
+    .err { background:#4c1118; color:#fca5a5 }
+    .note { border-left:3px solid var(--accent); padding:.5rem .8rem; background:#0f1a2b; margin:.5rem 0; border-radius:4px }
+    .muted { color:var(--muted); font-size:.82rem }
+    footer { color:var(--muted); font-size:.75rem; text-align:center; padding:2rem 1rem; border-top:1px solid var(--line); margin-top:2rem }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span>MIRAGE</span> · SOC Monitoring &amp; Detection Lab</div>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/alerts">Alert Queue</a>
+      <a href="/mitre">MITRE Coverage</a>
+      <a href="/scenarios">Scenarios</a>
+      <a href="/incidents">Incidents</a>
+      <a href="/events">Events</a>
+      <a href="/docs">API Docs</a>
+    </nav>
+    <div class="user">
+      {% if principal %}{{ principal.display_name }} ({{ principal.role }}) · <a href="#" id="logout-link">Logout</a>
+      {% else %}Read-only view · <a href="/login">Analyst Login</a>{% endif %}
+    </div>
+  </div>
+  <div class="wrap">
+    {% block content %}{% endblock %}
+  </div>
+  <footer>{{ identity }} · Synthetic local lab telemetry only · No real credentials, malware or unauthorized scanning</footer>
+  <script>
+    function getCookie(name) {
+      const parts = document.cookie.split('; ');
+      for (const p of parts) { if (p.startsWith(name + '=')) return decodeURIComponent(p.slice(name.length + 1)); }
+      return '';
+    }
+    async function socFetch(url, options = {}) {
+      options.headers = Object.assign({'Content-Type': 'application/json', 'X-CSRF-Token': getCookie('soc_csrf')}, options.headers || {});
+      const resp = await fetch(url, options);
+      let data = {};
+      try { data = await resp.json(); } catch (e) {}
+      if (!resp.ok) throw new Error(data.detail || data.error || ('HTTP ' + resp.status));
+      return data;
+    }
+    const logout = document.getElementById('logout-link');
+    if (logout) logout.addEventListener('click', async (e) => {
+      e.preventDefault();
+      try { await socFetch('/logout', {method: 'POST'}); location.href = '/'; } catch (err) { alert(err.message); }
+    });
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

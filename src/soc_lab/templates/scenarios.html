@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Scenarios — Mirage SOC Lab{% endblock %}
+{% block content %}
+<h1>Reproducible Investigation Scenarios</h1>
+<p class="sub">Safe synthetic telemetry sets. Run via <code>python -m soc_lab.cli demo</code> or <code>POST /api/scenarios/{name}/run</code> (admin).</p>
+<div id="scenario-msg"></div>
+<div class="grid">
+  {% for s in scenarios %}
+  <div class="card">
+    <h2 style="margin-top:0">{{ s.title }} <span class="muted" style="font-size:.75rem">({{ s.name }})</span></h2>
+    <p>{{ s.description }}</p>
+    <p class="muted">Category: {{ s.category }} · Files:
+      {% for f in s.log_files %}<code>{{ f }}</code>{% if not loop.last %}, {% endif %}{% endfor %}<br>
+      Expected rules: {% for r in s.expected_rules %}<code>{{ r }}</code>{% if not loop.last %}, {% endif %}{% endfor %}<br>
+      Runs: {{ s.run_count }} · Last run: {{ s.last_run_at or 'never' }}
+    </p>
+    {% if principal and principal.role == 'admin' %}
+    <button class="btn" onclick="runScenario('{{ s.name }}')">Run scenario</button>
+    {% else %}<span class="muted">Admin login required to run scenarios from the UI.</span>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+<h2>Recent Automation Audit</h2>
+<div class="card"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th></tr></thead><tbody>
+  {% for a in audit %}<tr><td class="muted">{{ a.created_at }}</td><td>{{ a.actor }}</td><td>{{ a.action }}</td><td>{{ a.target_type }}:{{ a.target_id }}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">No audit entries yet</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function runScenario(name) {
+  const box = document.getElementById('scenario-msg');
+  try {
+    const r = await socFetch('/api/scenarios/' + encodeURIComponent(name) + '/run', {method:'POST'});
+    box.innerHTML = '<div class="msg">' + name + ': parsed ' + r.parsed + ', inserted ' + r.inserted +
+      ', alerts created ' + r.alerts_created + ', updated ' + r.alerts_updated + '</div>';
+  } catch (e) { box.innerHTML = '<div class="msg err">' + e.message.replace(/</g,'&lt;') + '</div>'; }
+}
+</script>
+{% endblock %}

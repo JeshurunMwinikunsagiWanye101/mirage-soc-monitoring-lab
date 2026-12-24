@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}SOC Dashboard — Mirage SOC Lab{% endblock %}
+{% block content %}
+<h1>SOC Operations Dashboard</h1>
+<p class="sub">Live KPIs rendered directly from SQLite · Synthetic local telemetry · SOC L1 analyst workflow</p>
+
+<div class="grid kpis">
+  <div class="card kpi"><div class="label">Normalized Events</div><div class="value">{{ stats.events }}</div></div>
+  <div class="card kpi"><div class="label">Total Alerts</div><div class="value">{{ stats.alerts }}</div></div>
+  <div class="card kpi"><div class="label">Open Alerts</div><div class="value">{{ stats.open_alerts }}</div></div>
+  <div class="card kpi"><div class="label">Critical</div><div class="value" style="color:var(--crit)">{{ stats.severity_breakdown.get('CRITICAL', 0) }}</div></div>
+  <div class="card kpi"><div class="label">High</div><div class="value" style="color:var(--high)">{{ stats.severity_breakdown.get('HIGH', 0) }}</div></div>
+  <div class="card kpi"><div class="label">Escalated</div><div class="value">{{ stats.escalated }}</div></div>
+  <div class="card kpi"><div class="label">Triage Notes</div><div class="value">{{ stats.notes }}</div></div>
+  <div class="card kpi"><div class="label">Incidents</div><div class="value">{{ stats.incidents }}</div></div>
+</div>
+
+<div class="grid cols" style="margin-top:1rem">
+  <div class="card">
+    <h2 style="margin-top:0">Priority Alert Queue <a href="/alerts" style="float:right;font-size:.8rem">View all →</a></h2>
+    <table>
+      <thead><tr><th>ID</th><th>Severity</th><th>Status</th><th>Rule</th><th>MITRE</th><th>Hits</th><th>Title</th></tr></thead>
+      <tbody>
+        {% for a in alerts %}
+        <tr>
+          <td><a href="/alerts/{{ a.id }}">#{{ a.id }}</a></td>
+          <td><span class="badge {{ a.severity }}">{{ a.severity }}</span></td>
+          <td><span class="badge {{ a.status }}">{{ a.status }}</span></td>
+          <td><code>{{ a.rule_id }}</code></td>
+          <td>{{ a.mitre_technique }}</td>
+          <td>{{ a.hit_count }}</td>
+          <td><a href="/alerts/{{ a.id }}">{{ a.title }}</a></td>
+        </tr>
+        {% else %}<tr><td colspan="7" class="muted">No alerts yet — run <code>python -m soc_lab.cli demo</code>.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <div class="card">
+      <h2 style="margin-top:0">Severity Breakdown</h2>
+      {% for sev in ['CRITICAL','HIGH','MEDIUM','LOW'] %}
+      {% set n = stats.severity_breakdown.get(sev, 0) %}
+      <div style="margin:.5rem 0">
+        <div style="display:flex;justify-content:space-between;font-size:.83rem"><span class="badge {{ sev }}">{{ sev }}</span><span>{{ n }}</span></div>
+        <div style="background:#0b1220;height:7px;border-radius:4px;margin-top:.3rem">
+          <div style="background:var(--{{ sev | lower }});height:7px;border-radius:4px;width:{{ (n / (stats.alerts or 1) * 100) | round | int }}%"></div>
+        </div>
+      </div>
+      {% endfor %}
+      <p class="muted">Scenario runs: {{ stats.scenario_runs }} · Raw records: {{ stats.raw_events }}</p>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h2 style="margin-top:0">Top Detection Rules</h2>
+      <table><thead><tr><th>Rule</th><th>MITRE</th><th>Alerts</th></tr></thead><tbody>
+        {% for r in stats.top_rules %}<tr><td><code>{{ r.rule_id }}</code></td><td>{{ r.mitre_technique }}</td><td>{{ r.n }}</td></tr>
+        {% else %}<tr><td colspan="3" class="muted">No rule hits yet</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="grid cols" style="margin-top:1rem">
+  <div class="card">
+    <h2 style="margin-top:0">Investigation Scenarios <a href="/scenarios" style="float:right;font-size:.8rem">Details →</a></h2>
+    <table><thead><tr><th>Scenario</th><th>Category</th><th>Runs</th><th>Last run</th></tr></thead><tbody>
+      {% for s in scenarios %}<tr><td><a href="/scenarios">{{ s.title }}</a></td><td>{{ s.category }}</td><td>{{ s.run_count }}</td><td class="muted">{{ s.last_run_at or 'never' }}</td></tr>
+      {% endfor %}
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Recent Incidents</h2>
+    {% for i in incidents %}<div class="note"><strong>INC-{{ '%03d' % i.id }}</strong> {{ i.title }} <span class="badge {{ i.severity }}">{{ i.severity }}</span><div class="muted">{{ i.summary }}</div></div>
+    {% else %}<p class="muted">No incidents documented yet.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

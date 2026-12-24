@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Analyst Login — Mirage SOC Lab{% endblock %}
+{% block content %}
+<h1>Local Analyst Login</h1>
+<p class="sub">PBKDF2-HMAC-SHA256 hashed local accounts. No real credentials are used in this lab.</p>
+<div class="card" style="max-width:420px">
+  {% if error %}<div class="msg err">{{ error }}</div>{% endif %}
+  <form method="post" action="/login">
+    <div class="form-row"><label>Username<input name="username" required autocomplete="username" maxlength="64"></label></div>
+    <div class="form-row"><label>Password<input name="password" type="password" required autocomplete="current-password" maxlength="256"></label></div>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+  <p class="muted" style="margin-top:1rem">Accounts are created via <code>python -m soc_lab.cli users</code> or by an admin through <code>POST /api/analysts</code>. Mutating API calls also accept <code>Authorization: Bearer &lt;SOC_LAB_API_TOKEN&gt;</code>.</p>
+</div>
+{% endblock %}

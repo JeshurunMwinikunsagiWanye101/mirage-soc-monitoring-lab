@@ -1,0 +1,290 @@
+# Mirage SOC Lab — declarative detection configuration
+# All thresholds, allowlists, severity escalation and ATT&CK mappings are loaded
+# from this file at runtime by src/soc_lab/config.py.
+version: 1
+
+settings:
+  dedup_window_seconds: 3600
+  escalation_threshold: 4
+  max_event_age_days: 30
+  max_field_length: 2048
+  default_timezone: UTC
+
+severity_order: [LOW, MEDIUM, HIGH, CRITICAL]
+
+severity_escalation:
+  privileged_account_bonus: 1
+  critical_asset_bonus: 1
+  hit_count_threshold: 6
+  hit_count_bonus: 1
+  max_level_increase: 1
+
+allowlists:
+  trusted_users: ["svc_backup_lab", "ansible_lab"]
+  trusted_hosts: ["lab-jump-01"]
+  trusted_source_ips: ["10.10.0.1"]
+  trusted_dest_ips: ["10.10.0.10"]
+  trusted_command_patterns: ["\\lab-scripts\\healthcheck.ps1"]
+
+privileged_accounts: ["Administrator", "root", "svc_domain_admin"]
+critical_assets: ["DC-LAB-01", "lab-dc-01", "FIN-APP-01", "prod-web-01"]
+
+mitre_attack:
+  T1110.001:
+    name: "Brute Force: Password Guessing"
+    tactic: "Credential Access"
+  T1110.003:
+    name: "Brute Force: Password Spraying"
+    tactic: "Credential Access"
+  T1078:
+    name: "Valid Accounts"
+    tactic: "Defense Evasion, Persistence, Privilege Escalation, Initial Access"
+  T1059.001:
+    name: "Command and Scripting Interpreter: PowerShell"
+    tactic: "Execution"
+  T1059.004:
+    name: "Command and Scripting Interpreter: Unix Shell"
+    tactic: "Execution"
+  T1547.001:
+    name: "Registry Run Keys / Startup Folder"
+    tactic: "Persistence, Privilege Escalation"
+  T1543.003:
+    name: "Create or Modify System Process: Windows Service"
+    tactic: "Persistence, Privilege Escalation"
+  T1098:
+    name: "Account Manipulation"
+    tactic: "Persistence, Privilege Escalation"
+  T1041:
+    name: "Exfiltration Over C2 Channel"
+    tactic: "Exfiltration"
+  T1071.004:
+    name: "Application Layer Protocol: DNS"
+    tactic: "Command and Control"
+  T1562.001:
+    name: "Impair Defenses: Disable or Modify Tools"
+    tactic: "Defense Evasion"
+  T1053.005:
+    name: "Scheduled Task/Job: Scheduled Task"
+    tactic: "Execution, Persistence, Privilege Escalation"
+
+detections:
+  - id: RULE-AUTH-001
+    name: "Repeated Failed Authentication (Brute Force)"
+    type: failed_auth_burst
+    enabled: true
+    threshold: 4
+    window_seconds: 900
+    group_by: [user, source_ip]
+    severity: HIGH
+    mitre_technique: T1110.001
+    description: "Four or more failed logons for one account from one source within 15 minutes."
+    match:
+      platforms: [windows, linux]
+      event_ids: ["4625", "sshd_failed_password"]
+
+  - id: RULE-AUTH-002
+    name: "Password Spraying Across Accounts"
+    type: password_spraying
+    enabled: true
+    threshold: 4
+    window_seconds: 900
+    group_by: [source_ip, host]
+    severity: HIGH
+    mitre_technique: T1110.003
+    description: "One source produces failed logons against four or more distinct accounts."
+    match:
+      platforms: [windows, linux]
+      event_ids: ["4625", "sshd_failed_password"]
+
+  - id: RULE-AUTH-003
+    name: "Odd-Hour Successful Logon"
+    type: odd_hour_login
+    enabled: true
+    threshold: 1
+    window_seconds: 3600
+    group_by: [user, host]
+    severity: MEDIUM
+    mitre_technique: T1078
+    description: "Successful interactive authentication outside the lab baseline hours."
+    match:
+      platforms: [windows, linux]
+      event_ids: ["4624", "sshd_accepted_password"]
+      odd_hours: [0, 1, 2, 3, 4]
+
+  - id: RULE-AUTH-004
+    name: "Impossible Travel (Synthetic Geo)"
+    type: impossible_travel
+    enabled: true
+    threshold: 2
+    window_seconds: 7200
+    group_by: [user]
+    severity: HIGH
+    mitre_technique: T1078
+    description: "Same account authenticates from two different synthetic geolocations inside 2 hours."
+    match:
+      platforms: [windows, linux]
+      event_ids: ["4624", "sshd_accepted_password"]
+
+  - id: RULE-END-001
+    name: "Suspicious Process / Command Line Execution"
+    type: command_line_match
+    enabled: true
+    threshold: 1
+    window_seconds: 3600
+    group_by: [host, user]
+    severity: HIGH
+    mitre_technique: T1059.001
+    description: "Encoded PowerShell, credential discovery or local account enumeration command lines."
+    match:
+      platforms: [windows, linux]
+      event_ids: ["1", "4688", "auditd_exec"]
+      command_patterns:
+        - "encodedcommand"
+        - " -enc "
+        - "powershell -nop"
+        - "whoami"
+        - "net user "
+        - "cat /etc/shadow"
+
+  - id: RULE-END-002
+    name: "Registry Run Key Persistence (Sysmon 13)"
+    type: registry_persistence
+    enabled: true
+    threshold: 1
+    window_seconds: 3600
+    group_by: [host, user]
+    severity: CRITICAL
+    mitre_technique: T1547.001
+    description: "Registry value written under Run or RunOnce startup keys."
+    match:
+      platforms: [windows]
+      event_ids: ["13"]
+      registry_patterns:
+        - "currentversion\\run"
+        - "currentversion\\runonce"
+
+  - id: RULE-END-003
+    name: "Service Creation / Persistence"
+    type: service_creation
+    enabled: true
+    threshold: 1
+    window_seconds: 3600
+    group_by: [host, user]
+    severity: HIGH
+    mitre_technique: T1543.003
+    description: "New Windows service or system service creation event (Security 4697, Sysmon 19, System 7045)."
+    match:
+      platforms: [windows]
+      event_ids: ["4697", "19", "7045"]
+
+  - id: RULE-END-004
+    name: "Special Privileges / Account Manipulation"
+    type: security_event_match
+    enabled: true
+    threshold: 1
+    window_seconds: 3600
+    group_by: [host, user]
+    severity: MEDIUM
+    mitre_technique: T1098
+    description: "Special privileges assigned (4672), local account created (4720) or Linux audit identity change."
+    match:
+      platforms: [windows, linux]
+      event_ids: ["4672", "4720", "auditd_account"]
+      field_patterns: []
+
+  - id: RULE-END-005
+    name: "Defense / Logging Configuration Change"
+    type: security_event_match
+    enabled: true
+    threshold: 1
+    window_seconds: 3600
+    group_by: [host, user]
+    severity: HIGH
+    mitre_technique: T1562.001
+    description: "Audit policy or logging service modification (Security 4719, auditd_config, systemd service stop)."
+    match:
+      platforms: [windows, linux]
+      event_ids: ["4719", "auditd_config", "systemd_logging_stop"]
+      field_patterns: []
+
+  - id: RULE-END-006
+    name: "Scheduled Task Creation (Low-Priority Baseline)"
+    type: security_event_match
+    enabled: true
+    threshold: 1
+    window_seconds: 3600
+    group_by: [host, user]
+    severity: LOW
+    mitre_technique: T1053.005
+    description: "Security 4698 scheduled task creation recorded for baseline review."
+    match:
+      platforms: [windows]
+      event_ids: ["4698"]
+      field_patterns: []
+
+  - id: RULE-NET-001
+    name: "Suspicious Outbound Network Connection"
+    type: network_destination
+    enabled: true
+    threshold: 1
+    window_seconds: 3600
+    group_by: [host, user]
+    severity: MEDIUM
+    mitre_technique: T1041
+    description: "Sysmon 3 or application network telemetry to a known suspicious lab IP or exfil port."
+    match:
+      platforms: [windows, linux, application]
+      event_ids: ["3", "app_network"]
+      suspicious_ips: ["198.51.100.77", "203.0.113.44"]
+      suspicious_ports: [4444, 8443]
+
+  - id: RULE-NET-002
+    name: "Suspicious DNS Query (Sysmon 22)"
+    type: dns_query_match
+    enabled: true
+    threshold: 1
+    window_seconds: 3600
+    group_by: [host, user]
+    severity: MEDIUM
+    mitre_technique: T1071.004
+    description: "DNS query to synthetic beacon / suspicious domain pattern."
+    match:
+      platforms: [windows, linux]
+      event_ids: ["22"]
+      domain_patterns: ["beacon", "exfil", "sync-update"]
+
+scenarios:
+  - name: repeated_failed_auth
+    title: "Repeated Failed Authentication"
+    description: "Windows 4625 and Linux sshd password guessing burst followed by a successful logon."
+    files: ["repeated_failed_auth.jsonl"]
+    expected_rules: ["RULE-AUTH-001", "RULE-AUTH-002"]
+    category: "Credential Access"
+
+  - name: unusual_account_activity
+    title: "Unusual Account Activity"
+    description: "Odd-hour logon, synthetic impossible travel and privileged token assignment."
+    files: ["unusual_account_activity.jsonl"]
+    expected_rules: ["RULE-AUTH-003", "RULE-AUTH-004", "RULE-END-004"]
+    category: "Valid Accounts"
+
+  - name: suspicious_process_execution
+    title: "Suspicious Process Execution"
+    description: "Encoded PowerShell and discovery commands from Sysmon 1, Security 4688, auditd."
+    files: ["suspicious_process_execution.jsonl"]
+    expected_rules: ["RULE-END-001"]
+    category: "Execution"
+
+  - name: system_config_change
+    title: "Important System Config Change"
+    description: "Registry Run key persistence, service creation and audit policy change."
+    files: ["system_config_change.jsonl"]
+    expected_rules: ["RULE-END-002", "RULE-END-003", "RULE-END-005", "RULE-END-006"]
+    category: "Persistence / Defense Evasion"
+
+  - name: unusual_network_activity
+    title: "Unusual Network Activity"
+    description: "Sysmon 3 outbound connection, Sysmon 22 DNS beacon and application exfil telemetry."
+    files: ["unusual_network_activity.jsonl", "syslog_sample.log", "application_telemetry.jsonl"]
+    expected_rules: ["RULE-NET-001", "RULE-NET-002"]
+    category: "Command and Control / Exfiltration"

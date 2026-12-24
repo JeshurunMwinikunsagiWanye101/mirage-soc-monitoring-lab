@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Alert Queue — Mirage SOC Lab{% endblock %}
+{% block content %}
+<h1>Alert Queue</h1>
+<p class="sub">{{ alerts | length }} alerts shown · filter by status, severity, MITRE technique or keyword</p>
+<form method="get" action="/alerts" class="form-row">
+  <label>Status
+    <select name="status">
+      <option value="">All</option>
+      {% for s in ['NEW','IN_REVIEW','ESCALATED','FALSE_POSITIVE','CLOSED'] %}
+      <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Severity
+    <select name="severity">
+      <option value="">All</option>
+      {% for s in ['CRITICAL','HIGH','MEDIUM','LOW'] %}
+      <option value="{{ s }}" {% if severity == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>MITRE technique<input name="mitre" value="{{ mitre }}" placeholder="T1110" maxlength="32"></label>
+  <label>Search<input name="q" value="{{ q }}" placeholder="rule, host, user, evidence" maxlength="100"></label>
+  <button class="btn" type="submit">Apply filters</button>
+  <a class="btn" href="/alerts" style="display:inline-block">Reset</a>
+</form>
+<div class="card">
+<table>
+  <thead><tr><th>ID</th><th>First Seen</th><th>Severity</th><th>Status</th><th>Rule</th><th>MITRE</th><th>Hits</th><th>Assigned</th><th>Title</th></tr></thead>
+  <tbody>
+    {% for a in alerts %}
+    <tr>
+      <td><a href="/alerts/{{ a.id }}">#{{ a.id }}</a></td>
+      <td class="muted">{{ a.first_seen }}</td>
+      <td><span class="badge {{ a.severity }}">{{ a.severity }}</span></td>
+      <td><span class="badge {{ a.status }}">{{ a.status }}</span></td>
+      <td><code>{{ a.rule_id }}</code></td>
+      <td>{{ a.mitre_technique }}</td>
+      <td>{{ a.hit_count }}</td>
+      <td>{{ a.assigned_to or '—' }}</td>
+      <td><a href="/alerts/{{ a.id }}">{{ a.title }}</a><div class="muted">{{ a.summary[:140] }}</div></td>
+    </tr>
+    {% else %}<tr><td colspan="9" class="muted">No alerts match these filters.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
