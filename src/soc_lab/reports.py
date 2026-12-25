@@ -59,10 +59,10 @@ def render_markdown(data: dict[str, Any]) -> str:
         "",
         f"- Normalized events ingested: **{stats['events']}** (raw records: {stats['raw_events']})",
         f"- Alerts generated: **{stats['alerts']}** (open: {stats['open_alerts']}, escalated: {stats['escalated']}, closed/false positive: {stats['closed']})",
-        f"- Severity breakdown: CRITICAL {stats['severity_breakdown'].get('CRITICAL', 0)}, "
+        (f"- Severity breakdown: CRITICAL {stats['severity_breakdown'].get('CRITICAL', 0)}, "
         f"HIGH {stats['severity_breakdown'].get('HIGH', 0)}, "
         f"MEDIUM {stats['severity_breakdown'].get('MEDIUM', 0)}, "
-        f"LOW {stats['severity_breakdown'].get('LOW', 0)}",
+        f"LOW {stats['severity_breakdown'].get('LOW', 0)}"),
         f"- Triage notes recorded: **{stats['notes']}**; incident records: **{stats['incidents']}**",
         f"- Detection rules configured: **{data['detection_rule_count']}**",
         "",

@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 from .config import DetectionConfig, Settings
 from .models import AlertCandidate, NormalizedEvent, RawEvent, clamp_text, utc_now
@@ -180,11 +181,11 @@ class Storage:
             return []
         clean = [str(u) for u in uids[:100]]
         placeholders = ",".join("?" for _ in clean)
+        # The f-string below only interpolates internally generated "?"
+        # placeholders; all values are bound through parameterized arguments.
+        sql = f"SELECT * FROM normalized_events WHERE event_uid IN ({placeholders}) ORDER BY occurred_at ASC"  # nosec B608
         with self.connection() as conn:
-            rows = conn.execute(
-                f"SELECT * FROM normalized_events WHERE event_uid IN ({placeholders}) ORDER BY occurred_at ASC",
-                clean,
-            ).fetchall()
+            rows = conn.execute(sql, clean).fetchall()
         return [dict(r) for r in rows]
 
     def count_events(self) -> int:

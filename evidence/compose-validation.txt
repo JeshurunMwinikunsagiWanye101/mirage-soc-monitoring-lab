@@ -1,0 +1,3 @@
+﻿OK: docker-compose.yml statically valid (4 services: soc-lab-api, wazuh-dashboard, wazuh-indexer, wazuh-manager)
+NOTE: Docker daemon not running in build environment ΓÇö containers were NOT built or started locally.
+

@@ -7,7 +7,6 @@ import getpass
 import json
 import logging
 import sys
-from pathlib import Path
 from typing import Any
 
 from . import auth, ingestion, triage
@@ -130,20 +129,20 @@ def cmd_demo(args: argparse.Namespace) -> int:
     print("--- SOC L1 TRIAGE WORKFLOW")
     triage_plan = [
         ("RULE-AUTH-001", "IN_REVIEW", "Analyst L1 (Mirage)",
-         "Verified 5 failed logons for svc_reports from 198.51.100.23 within 9 minutes; "
-         "correlated with sshd failures. Escalating credential access attempt.",
+         ("Verified 5 failed logons for svc_reports from 198.51.100.23 within 9 minutes; "
+         "correlated with sshd failures. Escalating credential access attempt."),
          "evidence/soc_investigation_report.md"),
         ("RULE-END-002", "ESCALATED", "Analyst L1 (Mirage)",
-         "Sysmon 13 registry Run key write to HKCU\\...\\Run\\UpdateAgent confirmed on DC-LAB-01; "
-         "persistence indicator. Escalated to L2 for containment review.",
+         ("Sysmon 13 registry Run key write to HKCU\\...\\Run\\UpdateAgent confirmed on DC-LAB-01; "
+         "persistence indicator. Escalated to L2 for containment review."),
          "evidence/soc_investigation_report.md"),
         ("RULE-END-001", "IN_REVIEW", "Analyst L1 (Mirage)",
-         "Encoded PowerShell command line observed via Sysmon 1 and Security 4688 on dev-ws-07. "
-         "Reviewed process tree and parent; elevated to L2.",
+         ("Encoded PowerShell command line observed via Sysmon 1 and Security 4688 on dev-ws-07. "
+         "Reviewed process tree and parent; elevated to L2."),
          "evidence/soc_investigation_report.md"),
         ("RULE-NET-001", "FALSE_POSITIVE", "Analyst L1 (Mirage)",
-         "Outbound connection to 10.10.0.10 on 8443 matched lab telemetry allowlist candidate; "
-         "confirmed sanctioned internal lab service, classified false positive.",
+         ("Outbound connection to 10.10.0.10 on 8443 matched lab telemetry allowlist candidate; "
+         "confirmed sanctioned internal lab service, classified false positive."),
          "evidence/soc_investigation_report.md"),
     ]
     touched_ids: list[int] = []

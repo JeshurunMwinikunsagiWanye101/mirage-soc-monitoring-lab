@@ -1,0 +1,8 @@
+﻿bandit : [tester]	WARNING	nosec encountered (B608), but no failed test on file src\soc_lab\storage.py:186
+At line:8 char:155
++ ... ncoding utf8 evidence\lint-results.txt; bandit -r src -q 2>&1 | Out-S ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([tester]	WARNIN...\storage.py:186:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

@@ -94,6 +94,11 @@ def test_idempotent_ingestion(settings: Settings, storage: Storage, detection_co
     assert second["duplicates"] == 10
     assert second["alerts_created"] == 0
     assert storage.count_events() == 10
+    # Regression: duplicate-only ingest must still return the complete stats
+    # contract the CLI and API rely on (missing keys crashed `soc_lab demo`).
+    for key in ("alerts_created", "alerts_updated", "suppressed", "fired_rules"):
+        assert key in second, f"missing {key} on duplicate-only ingest"
+        assert key in first
 
 
 def test_invalid_json_and_bad_timestamp(storage: Storage, detection_config: DetectionConfig):

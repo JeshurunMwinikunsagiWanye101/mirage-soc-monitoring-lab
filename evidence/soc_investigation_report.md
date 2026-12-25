@@ -1,6 +1,6 @@
 # SOC Analyst Investigation Report
 
-**Generated:** 2026-12-24T03:14:48Z  
+**Generated:** 2026-12-25T00:46:21Z  
 **Author:** Mirage — Cybersecurity Analyst | SOC Operations | Digital Forensics | Detection Engineering | DevSecOps | Application Security  
 **Scope:** Synthetic local lab telemetry only — no real customer or production data  
 **Incident filter:** All triaged activity
@@ -63,8 +63,8 @@
 - **Window:** 2026-12-20T12:22:00Z → 2026-12-20T12:23:12Z | **Hits:** 5 | **Score:** 4
 - **Summary:** Four or more failed logons for one account from one source within 15 minutes. | Entities: user=deploy, source_ip=203.0.113.44
 - **Evidence UIDs:** 966d19131374, fdbf4d506e1f, 804677e15d6f, aa955bfe3340, 29dd7e06e0be
-- **Note** (2026-12-24T03:14:48Z, Analyst L1 (Mirage)): Initial triage started for RULE-AUTH-001
-- **Note** (2026-12-24T03:14:48Z, Analyst L1 (Mirage)): Verified 5 failed logons for svc_reports from 198.51.100.23 within 9 minutes; correlated with sshd failures. Escalating credential access attempt. ([evidence](evidence/soc_investigation_report.md))
+- **Note** (2026-12-25T00:46:21Z, Analyst L1 (Mirage)): Initial triage started for RULE-AUTH-001
+- **Note** (2026-12-25T00:46:21Z, Analyst L1 (Mirage)): Verified 5 failed logons for svc_reports from 198.51.100.23 within 9 minutes; correlated with sshd failures. Escalating credential access attempt. ([evidence](evidence/soc_investigation_report.md))
 
 ### Alert #11 — Defense / Logging Configuration Change
 
@@ -91,10 +91,10 @@
 - **Window:** 2026-12-20T11:10:00Z → 2026-12-20T11:10:00Z | **Hits:** 1 | **Score:** 6
 - **Summary:** Registry value written under Run or RunOnce startup keys. | Entities: host=DC-LAB-01, user=Administrator
 - **Evidence UIDs:** 071520290d7b
-- **Note** (2026-12-24T03:14:48Z, Analyst L1 (Mirage)): Initial triage started for RULE-END-002
-- **Note** (2026-12-24T03:14:48Z, Analyst L1 (Mirage)): Sysmon 13 registry Run key write to HKCU\...\Run\UpdateAgent confirmed on DC-LAB-01; persistence indicator. Escalated to L2 for containment review. ([evidence](evidence/soc_investigation_report.md))
-- **Note** (2026-12-24T03:14:48Z, Analyst L1 (Mirage)): Sysmon 13 registry Run key write to HKCU\...\Run\UpdateAgent confirmed on DC-LAB-01; persistence indicator. Escalated to L2 for containment review.
-- **Note** (2026-12-24T03:14:48Z, SOC Lead (Mirage)): L2 reviewed evidence; synthetic lab incident contained and closed.
+- **Note** (2026-12-25T00:46:21Z, Analyst L1 (Mirage)): Initial triage started for RULE-END-002
+- **Note** (2026-12-25T00:46:21Z, Analyst L1 (Mirage)): Sysmon 13 registry Run key write to HKCU\...\Run\UpdateAgent confirmed on DC-LAB-01; persistence indicator. Escalated to L2 for containment review. ([evidence](evidence/soc_investigation_report.md))
+- **Note** (2026-12-25T00:46:21Z, Analyst L1 (Mirage)): Sysmon 13 registry Run key write to HKCU\...\Run\UpdateAgent confirmed on DC-LAB-01; persistence indicator. Escalated to L2 for containment review.
+- **Note** (2026-12-25T00:46:21Z, SOC Lead (Mirage)): L2 reviewed evidence; synthetic lab incident contained and closed.
 
 ### Alert #8 — Suspicious Process / Command Line Execution
 
@@ -103,8 +103,8 @@
 - **Window:** 2026-12-20T10:05:00Z → 2026-12-20T10:05:00Z | **Hits:** 1 | **Score:** 4
 - **Summary:** Encoded PowerShell, credential discovery or local account enumeration command lines. | Entities: host=prod-web-01, user=lab_user
 - **Evidence UIDs:** f3ba26ca52bf
-- **Note** (2026-12-24T03:14:48Z, Analyst L1 (Mirage)): Initial triage started for RULE-END-001
-- **Note** (2026-12-24T03:14:48Z, Analyst L1 (Mirage)): Encoded PowerShell command line observed via Sysmon 1 and Security 4688 on dev-ws-07. Reviewed process tree and parent; elevated to L2. ([evidence](evidence/soc_investigation_report.md))
+- **Note** (2026-12-25T00:46:21Z, Analyst L1 (Mirage)): Initial triage started for RULE-END-001
+- **Note** (2026-12-25T00:46:21Z, Analyst L1 (Mirage)): Encoded PowerShell command line observed via Sysmon 1 and Security 4688 on dev-ws-07. Reviewed process tree and parent; elevated to L2. ([evidence](evidence/soc_investigation_report.md))
 
 ### Alert #2 — Password Spraying Across Accounts
 
@@ -140,9 +140,9 @@
 - **Window:** 2026-12-20T12:27:00Z → 2026-12-20T12:27:00Z | **Hits:** 1 | **Score:** 3
 - **Summary:** Sysmon 3 or application network telemetry to a known suspicious lab IP or exfil port. | Entities: host=prod-web-01, user=svc_sync, dest_ip=203.0.113.44, dest_port=8443
 - **Evidence UIDs:** 61450b782410
-- **Note** (2026-12-24T03:14:48Z, Analyst L1 (Mirage)): Initial triage started for RULE-NET-001
-- **Note** (2026-12-24T03:14:48Z, Analyst L1 (Mirage)): Outbound connection to 10.10.0.10 on 8443 matched lab telemetry allowlist candidate; confirmed sanctioned internal lab service, classified false positive. ([evidence](evidence/soc_investigation_report.md))
-- **Note** (2026-12-24T03:14:48Z, Analyst L1 (Mirage)): Outbound connection to 10.10.0.10 on 8443 matched lab telemetry allowlist candidate; confirmed sanctioned internal lab service, classified false positive.
+- **Note** (2026-12-25T00:46:21Z, Analyst L1 (Mirage)): Initial triage started for RULE-NET-001
+- **Note** (2026-12-25T00:46:21Z, Analyst L1 (Mirage)): Outbound connection to 10.10.0.10 on 8443 matched lab telemetry allowlist candidate; confirmed sanctioned internal lab service, classified false positive. ([evidence](evidence/soc_investigation_report.md))
+- **Note** (2026-12-25T00:46:21Z, Analyst L1 (Mirage)): Outbound connection to 10.10.0.10 on 8443 matched lab telemetry allowlist candidate; confirmed sanctioned internal lab service, classified false positive.
 
 ### Alert #7 — Suspicious Process / Command Line Execution
 
@@ -239,31 +239,31 @@
 
 | Timestamp | Actor | Action | Target |
 |---|---|---|---|
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | incident_created | incident:1 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | note_added | alert:18 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | status_FALSE_POSITIVE | alert:18 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | note_added | alert:18 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | alert_assigned | alert:18 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | note_added | alert:18 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | status_IN_REVIEW | alert:18 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | note_added | alert:8 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | alert_assigned | alert:8 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | note_added | alert:8 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | status_IN_REVIEW | alert:8 |
-| 2026-12-24T03:14:48Z | SOC Lead (Mirage) | note_added | alert:9 |
-| 2026-12-24T03:14:48Z | SOC Lead (Mirage) | status_CLOSED | alert:9 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | note_added | alert:9 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | status_ESCALATED | alert:9 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | note_added | alert:9 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | alert_assigned | alert:9 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | note_added | alert:9 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | status_IN_REVIEW | alert:9 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | note_added | alert:15 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | alert_assigned | alert:15 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | note_added | alert:15 |
-| 2026-12-24T03:14:48Z | Analyst L1 (Mirage) | status_IN_REVIEW | alert:15 |
-| 2026-12-24T03:14:48Z | system | scenario_run | scenario:unusual_network_activity |
-| 2026-12-24T03:14:48Z | system | scenario_run | scenario:system_config_change |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | incident_created | incident:1 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | note_added | alert:18 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | status_FALSE_POSITIVE | alert:18 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | note_added | alert:18 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | alert_assigned | alert:18 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | note_added | alert:18 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | status_IN_REVIEW | alert:18 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | note_added | alert:8 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | alert_assigned | alert:8 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | note_added | alert:8 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | status_IN_REVIEW | alert:8 |
+| 2026-12-25T00:46:21Z | SOC Lead (Mirage) | note_added | alert:9 |
+| 2026-12-25T00:46:21Z | SOC Lead (Mirage) | status_CLOSED | alert:9 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | note_added | alert:9 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | status_ESCALATED | alert:9 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | note_added | alert:9 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | alert_assigned | alert:9 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | note_added | alert:9 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | status_IN_REVIEW | alert:9 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | note_added | alert:15 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | alert_assigned | alert:15 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | note_added | alert:15 |
+| 2026-12-25T00:46:21Z | Analyst L1 (Mirage) | status_IN_REVIEW | alert:15 |
+| 2026-12-25T00:46:21Z | system | scenario_run | scenario:unusual_network_activity |
+| 2026-12-25T00:46:21Z | system | scenario_run | scenario:system_config_change |
 
 ---
 _Synthetic local lab report. No unauthorized scanning, real credentials or malware involved._

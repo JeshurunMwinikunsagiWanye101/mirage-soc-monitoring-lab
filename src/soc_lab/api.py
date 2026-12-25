@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import hmac
 import logging
 from pathlib import Path
@@ -15,7 +14,6 @@ from fastapi.templating import Jinja2Templates
 from . import auth, ingestion, triage
 from .config import DetectionConfig, Settings, load_detection_config, load_settings
 from .models import utc_now
-from .reports import generate_reports
 from .storage import Storage
 
 logger = logging.getLogger("soc_lab.api")

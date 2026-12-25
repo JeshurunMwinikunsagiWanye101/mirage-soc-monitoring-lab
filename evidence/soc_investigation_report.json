@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T03:14:48Z",
+  "generated_at": "2026-12-25T00:46:21Z",
   "analyst_identity": "Mirage \u2014 Cybersecurity Analyst | SOC Operations | Digital Forensics | Detection Engineering | DevSecOps | Application Security",
   "scope": "Synthetic local lab telemetry only \u2014 no real customer or production data",
   "incident_id": null,
@@ -142,7 +142,7 @@
           "analyst_name": "Analyst L1 (Mirage)",
           "note": "Initial triage started for RULE-AUTH-001",
           "evidence_link": "",
-          "created_at": "2026-12-24T03:14:48Z"
+          "created_at": "2026-12-25T00:46:21Z"
         },
         {
           "id": 2,
@@ -151,7 +151,7 @@
           "analyst_name": "Analyst L1 (Mirage)",
           "note": "Verified 5 failed logons for svc_reports from 198.51.100.23 within 9 minutes; correlated with sshd failures. Escalating credential access attempt.",
           "evidence_link": "evidence/soc_investigation_report.md",
-          "created_at": "2026-12-24T03:14:48Z"
+          "created_at": "2026-12-25T00:46:21Z"
         }
       ]
     },
@@ -218,7 +218,7 @@
           "analyst_name": "Analyst L1 (Mirage)",
           "note": "Initial triage started for RULE-END-002",
           "evidence_link": "",
-          "created_at": "2026-12-24T03:14:48Z"
+          "created_at": "2026-12-25T00:46:21Z"
         },
         {
           "id": 4,
@@ -227,7 +227,7 @@
           "analyst_name": "Analyst L1 (Mirage)",
           "note": "Sysmon 13 registry Run key write to HKCU\\...\\Run\\UpdateAgent confirmed on DC-LAB-01; persistence indicator. Escalated to L2 for containment review.",
           "evidence_link": "evidence/soc_investigation_report.md",
-          "created_at": "2026-12-24T03:14:48Z"
+          "created_at": "2026-12-25T00:46:21Z"
         },
         {
           "id": 5,
@@ -236,7 +236,7 @@
           "analyst_name": "Analyst L1 (Mirage)",
           "note": "Sysmon 13 registry Run key write to HKCU\\...\\Run\\UpdateAgent confirmed on DC-LAB-01; persistence indicator. Escalated to L2 for containment review.",
           "evidence_link": "",
-          "created_at": "2026-12-24T03:14:48Z"
+          "created_at": "2026-12-25T00:46:21Z"
         },
         {
           "id": 6,
@@ -245,7 +245,7 @@
           "analyst_name": "SOC Lead (Mirage)",
           "note": "L2 reviewed evidence; synthetic lab incident contained and closed.",
           "evidence_link": "",
-          "created_at": "2026-12-24T03:14:48Z"
+          "created_at": "2026-12-25T00:46:21Z"
         }
       ]
     },
@@ -274,7 +274,7 @@
           "analyst_name": "Analyst L1 (Mirage)",
           "note": "Initial triage started for RULE-END-001",
           "evidence_link": "",
-          "created_at": "2026-12-24T03:14:48Z"
+          "created_at": "2026-12-25T00:46:21Z"
         },
         {
           "id": 8,
@@ -283,7 +283,7 @@
           "analyst_name": "Analyst L1 (Mirage)",
           "note": "Encoded PowerShell command line observed via Sysmon 1 and Security 4688 on dev-ws-07. Reviewed process tree and parent; elevated to L2.",
           "evidence_link": "evidence/soc_investigation_report.md",
-          "created_at": "2026-12-24T03:14:48Z"
+          "created_at": "2026-12-25T00:46:21Z"
         }
       ]
     },
@@ -369,7 +369,7 @@
           "analyst_name": "Analyst L1 (Mirage)",
           "note": "Initial triage started for RULE-NET-001",
           "evidence_link": "",
-          "created_at": "2026-12-24T03:14:48Z"
+          "created_at": "2026-12-25T00:46:21Z"
         },
         {
           "id": 10,
@@ -378,7 +378,7 @@
           "analyst_name": "Analyst L1 (Mirage)",
           "note": "Outbound connection to 10.10.0.10 on 8443 matched lab telemetry allowlist candidate; confirmed sanctioned internal lab service, classified false positive.",
           "evidence_link": "evidence/soc_investigation_report.md",
-          "created_at": "2026-12-24T03:14:48Z"
+          "created_at": "2026-12-25T00:46:21Z"
         },
         {
           "id": 11,
@@ -387,7 +387,7 @@
           "analyst_name": "Analyst L1 (Mirage)",
           "note": "Outbound connection to 10.10.0.10 on 8443 matched lab telemetry allowlist candidate; confirmed sanctioned internal lab service, classified false positive.",
           "evidence_link": "",
-          "created_at": "2026-12-24T03:14:48Z"
+          "created_at": "2026-12-25T00:46:21Z"
         }
       ]
     },
@@ -537,8 +537,8 @@
       "impact": "Synthetic lab domain controller flagged for persistence-like activity; no real systems affected.",
       "containment": "Lab endpoint isolated in scenario narrative; alert escalated to L2 and closed after review.",
       "mitre_techniques": "[\"T1041\", \"T1059.001\", \"T1110.001\", \"T1547.001\"]",
-      "created_at": "2026-12-24T03:14:48Z",
-      "updated_at": "2026-12-24T03:14:48Z",
+      "created_at": "2026-12-25T00:46:21Z",
+      "updated_at": "2026-12-25T00:46:21Z",
       "linked_alerts": [
         8,
         9,
@@ -700,7 +700,7 @@
       "target_type": "incident",
       "target_id": "1",
       "detail_json": "{\"alert_ids\": [15, 9, 8, 18]}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 27,
@@ -709,7 +709,7 @@
       "target_type": "alert",
       "target_id": "18",
       "detail_json": "{\"evidence_link\": \"\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 26,
@@ -718,7 +718,7 @@
       "target_type": "alert",
       "target_id": "18",
       "detail_json": "{\"note\": \"Outbound connection to 10.10.0.10 on 8443 matched lab telemetry allowlist candidate; confirmed sanctioned internal lab service, classified false positive.\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 25,
@@ -727,7 +727,7 @@
       "target_type": "alert",
       "target_id": "18",
       "detail_json": "{\"evidence_link\": \"evidence/soc_investigation_report.md\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 24,
@@ -736,7 +736,7 @@
       "target_type": "alert",
       "target_id": "18",
       "detail_json": "{\"assignee\": \"Analyst L1 (Mirage)\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 23,
@@ -745,7 +745,7 @@
       "target_type": "alert",
       "target_id": "18",
       "detail_json": "{\"evidence_link\": \"\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 22,
@@ -754,7 +754,7 @@
       "target_type": "alert",
       "target_id": "18",
       "detail_json": "{\"note\": \"Initial triage started for RULE-NET-001\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 21,
@@ -763,7 +763,7 @@
       "target_type": "alert",
       "target_id": "8",
       "detail_json": "{\"evidence_link\": \"evidence/soc_investigation_report.md\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 20,
@@ -772,7 +772,7 @@
       "target_type": "alert",
       "target_id": "8",
       "detail_json": "{\"assignee\": \"Analyst L1 (Mirage)\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 19,
@@ -781,7 +781,7 @@
       "target_type": "alert",
       "target_id": "8",
       "detail_json": "{\"evidence_link\": \"\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 18,
@@ -790,7 +790,7 @@
       "target_type": "alert",
       "target_id": "8",
       "detail_json": "{\"note\": \"Initial triage started for RULE-END-001\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 17,
@@ -799,7 +799,7 @@
       "target_type": "alert",
       "target_id": "9",
       "detail_json": "{\"evidence_link\": \"\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 16,
@@ -808,7 +808,7 @@
       "target_type": "alert",
       "target_id": "9",
       "detail_json": "{\"note\": \"L2 reviewed evidence; synthetic lab incident contained and closed.\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 15,
@@ -817,7 +817,7 @@
       "target_type": "alert",
       "target_id": "9",
       "detail_json": "{\"evidence_link\": \"\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 14,
@@ -826,7 +826,7 @@
       "target_type": "alert",
       "target_id": "9",
       "detail_json": "{\"note\": \"Sysmon 13 registry Run key write to HKCU\\\\...\\\\Run\\\\UpdateAgent confirmed on DC-LAB-01; persistence indicator. Escalated to L2 for containment review.\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 13,
@@ -835,7 +835,7 @@
       "target_type": "alert",
       "target_id": "9",
       "detail_json": "{\"evidence_link\": \"evidence/soc_investigation_report.md\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 12,
@@ -844,7 +844,7 @@
       "target_type": "alert",
       "target_id": "9",
       "detail_json": "{\"assignee\": \"Analyst L1 (Mirage)\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 11,
@@ -853,7 +853,7 @@
       "target_type": "alert",
       "target_id": "9",
       "detail_json": "{\"evidence_link\": \"\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 10,
@@ -862,7 +862,7 @@
       "target_type": "alert",
       "target_id": "9",
       "detail_json": "{\"note\": \"Initial triage started for RULE-END-002\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 9,
@@ -871,7 +871,7 @@
       "target_type": "alert",
       "target_id": "15",
       "detail_json": "{\"evidence_link\": \"evidence/soc_investigation_report.md\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 8,
@@ -880,7 +880,7 @@
       "target_type": "alert",
       "target_id": "15",
       "detail_json": "{\"assignee\": \"Analyst L1 (Mirage)\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 7,
@@ -889,7 +889,7 @@
       "target_type": "alert",
       "target_id": "15",
       "detail_json": "{\"evidence_link\": \"\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 6,
@@ -898,7 +898,7 @@
       "target_type": "alert",
       "target_id": "15",
       "detail_json": "{\"note\": \"Initial triage started for RULE-AUTH-001\"}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 5,
@@ -907,7 +907,7 @@
       "target_type": "scenario",
       "target_id": "unusual_network_activity",
       "detail_json": "{\"parsed\": 13, \"inserted\": 13, \"alerts_created\": 6, \"alerts_updated\": 1, \"fired_rules\": [\"RULE-AUTH-001\", \"RULE-END-005\", \"RULE-NET-001\", \"RULE-NET-002\"]}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     },
     {
       "id": 4,
@@ -916,7 +916,7 @@
       "target_type": "scenario",
       "target_id": "system_config_change",
       "detail_json": "{\"parsed\": 4, \"inserted\": 4, \"alerts_created\": 4, \"alerts_updated\": 0, \"fired_rules\": [\"RULE-END-002\", \"RULE-END-003\", \"RULE-END-005\", \"RULE-END-006\"]}",
-      "created_at": "2026-12-24T03:14:48Z"
+      "created_at": "2026-12-25T00:46:21Z"
     }
   ],
   "detection_rule_count": 12

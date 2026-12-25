@@ -6,7 +6,13 @@ import json
 
 from soc_lab import ingestion, triage
 from soc_lab.config import DetectionConfig, Settings
-from soc_lab.reports import build_report_data, generate_reports, render_html, render_json, render_markdown
+from soc_lab.reports import (
+    build_report_data,
+    generate_reports,
+    render_html,
+    render_json,
+    render_markdown,
+)
 from soc_lab.storage import Storage
 
 

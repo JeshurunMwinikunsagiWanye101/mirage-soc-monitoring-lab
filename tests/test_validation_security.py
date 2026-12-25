@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-from soc_lab import ingestion, triage
+from soc_lab import ingestion
 from soc_lab.config import ConfigError, DetectionConfig, Settings, load_detection_config
 from soc_lab.storage import Storage
 

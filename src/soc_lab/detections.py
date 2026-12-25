@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
 from collections import defaultdict
 from typing import Any
 
@@ -20,9 +19,7 @@ def _allowed_by_rule(rule: DetectionRule, event: NormalizedEvent) -> bool:
     if platforms and event.platform not in [str(p).lower() for p in platforms]:
         return False
     event_ids = match.get("event_ids")
-    if event_ids and event.event_id not in [str(e) for e in event_ids]:
-        return False
-    return True
+    return not (event_ids and event.event_id not in [str(e) for e in event_ids])
 
 
 def _is_allowlisted(event: NormalizedEvent, config: DetectionConfig) -> bool:
@@ -178,7 +175,7 @@ def _evaluate_rule(
 
     if rtype == "odd_hour_login":
         odd_hours = {int(h) for h in rule.match.get("odd_hours", [])}
-        for gkey, events in grouped_new.items():
+        for events in grouped_new.values():
             hits = [(e, []) for e in events if parse_timestamp(e.occurred_at).hour in odd_hours]
             if len(hits) >= rule.threshold:
                 anchor = hits[-1][0]
@@ -205,7 +202,7 @@ def _evaluate_rule(
 
     if rtype == "command_line_match":
         patterns = _command_patterns(rule)
-        for gkey, events in grouped_new.items():
+        for events in grouped_new.values():
             hits = [(e, []) for e in events if e.command_line and any(p in e.command_line.lower() for p in patterns)]
             if hits:
                 anchor = hits[-1][0]
@@ -215,7 +212,7 @@ def _evaluate_rule(
 
     if rtype == "registry_persistence":
         patterns = [str(p).lower() for p in rule.match.get("registry_patterns", [])]
-        for gkey, events in grouped_new.items():
+        for events in grouped_new.values():
             hits = []
             for e in events:
                 blob = (e.field("TargetObject") + " " + e.field("Details") + " " + e.command_line).lower()
@@ -228,7 +225,7 @@ def _evaluate_rule(
         return candidates
 
     if rtype == "service_creation":
-        for gkey, events in grouped_new.items():
+        for events in grouped_new.values():
             hits = [(e, []) for e in events]
             anchor = hits[-1][0]
             svc = anchor.field("ServiceName") or anchor.field("ImagePath") or anchor.process_name
@@ -240,7 +237,7 @@ def _evaluate_rule(
 
     if rtype == "security_event_match":
         patterns = [str(p).lower() for p in rule.match.get("field_patterns", [])]
-        for gkey, events in grouped_new.items():
+        for events in grouped_new.values():
             hits = []
             for e in events:
                 blob = (e.message + " " + e.command_line + " " + json.dumps(e.fields, default=str)).lower()
@@ -255,7 +252,7 @@ def _evaluate_rule(
     if rtype == "network_destination":
         bad_ips = {str(x) for x in rule.match.get("suspicious_ips", [])}
         bad_ports = {int(x) for x in rule.match.get("suspicious_ports", [])}
-        for gkey, events in grouped_new.items():
+        for events in grouped_new.values():
             hits = [
                 (e, []) for e in events
                 if e.dest_ip in bad_ips or (e.dest_port is not None and e.dest_port in bad_ports)
@@ -269,7 +266,7 @@ def _evaluate_rule(
 
     if rtype == "dns_query_match":
         patterns = [str(p).lower() for p in rule.match.get("domain_patterns", [])]
-        for gkey, events in grouped_new.items():
+        for events in grouped_new.values():
             hits = []
             for e in events:
                 blob = (e.field("QueryName") + " " + e.message + " " + json.dumps(e.fields, default=str)).lower()

@@ -11,10 +11,10 @@ from fastapi.testclient import TestClient
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from soc_lab import auth  # noqa: E402
-from soc_lab.api import create_app  # noqa: E402
-from soc_lab.config import DetectionConfig, Settings, load_detection_config  # noqa: E402
-from soc_lab.storage import Storage  # noqa: E402
+from soc_lab import auth
+from soc_lab.api import create_app
+from soc_lab.config import DetectionConfig, Settings, load_detection_config
+from soc_lab.storage import Storage
 
 
 @pytest.fixture()

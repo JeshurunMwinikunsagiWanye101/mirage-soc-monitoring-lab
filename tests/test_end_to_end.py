@@ -6,7 +6,7 @@ import json
 
 from fastapi.testclient import TestClient
 
-from soc_lab import ingestion, triage
+from soc_lab import ingestion
 from soc_lab.config import DetectionConfig, Settings
 from soc_lab.reports import generate_reports
 from soc_lab.storage import Storage

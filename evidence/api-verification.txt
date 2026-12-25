@@ -1,19 +1,19 @@
 Mirage SOC Lab — live local HTTP verification
 Base URL: http://127.0.0.1:8765
 
-GET /                        -> HTTP 200 | length=14490 | expected_content=True | PASS
+GET /                        -> HTTP 200 | length=14897 | expected_content=True | PASS
 GET /alerts                  -> HTTP 200 | length=17371 | expected_content=True | PASS
 GET /mitre                   -> HTTP 200 | length=9786 | expected_content=True | PASS
-GET /scenarios               -> HTTP 200 | length=17816 | expected_content=True | PASS
-GET /incidents               -> HTTP 200 | length=7707 | expected_content=True | PASS
+GET /scenarios               -> HTTP 200 | length=17838 | expected_content=True | PASS
+GET /incidents               -> HTTP 200 | length=8708 | expected_content=True | PASS
 GET /events                  -> HTTP 200 | length=16908 | expected_content=True | PASS
 GET /login                   -> HTTP 200 | length=6605 | expected_content=True | PASS
 GET /api/health              -> HTTP 200 | length=107 | expected_content=True | PASS
-GET /api/stats               -> HTTP 200 | length=1224 | expected_content=True | PASS
+GET /api/stats               -> HTTP 200 | length=1225 | expected_content=True | PASS
 GET /api/alerts              -> HTTP 200 | length=12557 | expected_content=True | PASS
 GET /api/mitre               -> HTTP 200 | length=2335 | expected_content=True | PASS
 GET /api/scenarios           -> HTTP 200 | length=1949 | expected_content=True | PASS
-GET /api/reports/md          -> HTTP 200 | length=17982 | expected_content=True | PASS
+GET /api/reports/md          -> HTTP 200 | length=19995 | expected_content=True | PASS
 GET /alerts/17               -> HTTP 200 | length=10014 | PASS
 GET /api/alerts/17           -> HTTP 200 | length=1542 | PASS
 POST /api/ingest/file (no auth) -> HTTP 401 | expected 401 | PASS

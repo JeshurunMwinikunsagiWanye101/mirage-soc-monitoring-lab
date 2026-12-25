@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -63,14 +63,14 @@ class IngestError(ValueError):
 def detect_format(filename: str, content: str) -> str:
     """Detect telemetry format from extension and content."""
     lower = filename.lower()
-    if lower.endswith(".log") or lower.endswith(".txt") or lower.endswith(".syslog"):
+    if lower.endswith((".log", ".txt", ".syslog")):
         return "syslog-text"
-    if lower.endswith(".jsonl") or lower.endswith(".ndjson"):
+    if lower.endswith((".jsonl", ".ndjson")):
         return "jsonl"
     if lower.endswith(".json"):
         return "json"
     stripped = content.lstrip()
-    if stripped.startswith("{") or stripped.startswith("["):
+    if stripped.startswith(("{", "[")):
         return "jsonl" if "\n{" in content.strip() else "json"
     return "syslog-text"
 
@@ -172,7 +172,7 @@ def normalize_record(record: dict[str, Any], ingest_source: str = "api") -> Norm
         raise IngestError(f"Invalid event timestamp: {raw_ts[:64]}") from exc
 
     uid_source = json.dumps(record, sort_keys=True, default=str)[:8192]
-    event_uid = hashlib.sha256(f"{ingest_source}|{uid_source}".encode("utf-8")).hexdigest()
+    event_uid = hashlib.sha256(f"{ingest_source}|{uid_source}".encode()).hexdigest()
     return NormalizedEvent(
         event_uid=event_uid,
         occurred_at=occurred_at,
@@ -206,7 +206,7 @@ def normalize_syslog_line(line: str, ingest_source: str, default_year: int | Non
     if groups["iso"]:
         occurred_at = parse_timestamp(groups["iso"]).strftime("%Y-%m-%dT%H:%M:%SZ")
     else:
-        year = default_year or datetime.now(timezone.utc).year
+        year = default_year or datetime.now(UTC).year
         stamp = f"{year} {groups['mon']} {groups['day']} {groups['clock']}"
         occurred_at = parse_timestamp(stamp).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -270,7 +270,7 @@ def normalize_syslog_line(line: str, ingest_source: str, default_year: int | Non
         log_source = tag
         event_id = "application_event"
 
-    event_uid = hashlib.sha256(f"{ingest_source}|{line.strip()}".encode("utf-8")).hexdigest()
+    event_uid = hashlib.sha256(f"{ingest_source}|{line.strip()}".encode()).hexdigest()
     return NormalizedEvent(
         event_uid=event_uid,
         occurred_at=occurred_at,
@@ -391,6 +391,8 @@ def ingest_text(
         "duplicates": len(pairs) - len(inserted),
         "alerts_created": 0,
         "alerts_updated": 0,
+        "suppressed": 0,
+        "fired_rules": [],
     }
     if run_detections and inserted:
         from . import detections  # local import avoids circular dependency
