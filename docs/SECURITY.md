@@ -36,3 +36,8 @@ Use this software only on systems you own or are explicitly authorized to operat
 - Bind to `127.0.0.1` for local lab use (`SOC_LAB_HOST`). Do not expose this lab directly to the internet.
 - Rotate `SOC_LAB_API_TOKEN` and bootstrap credentials if you ever copy `.env` to another machine; never commit `.env`.
 - The `docker-compose.yml` stack is a static reference authored for enterprise architecture discussion; it has **not** been deployed, scanned or hardened in a running container environment because the Docker daemon was unavailable. Do not treat it as a production-ready deployment.
+
+## Post-audit compose hardening (SEC-05)
+
+The reference docker-compose.yml keeps plugins.security.disabled=true solely for the zero-config single-node lab (documented inline). It is scoped: the indexer port is not published and host ports bind to 127.0.0.1 only. It remains a lab reference, not a production configuration — enable the OpenSearch security plugin with TLS/authentication before any shared use.
+

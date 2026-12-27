@@ -55,3 +55,10 @@
 ## Decision
 
 **CONDITIONAL PASS** — all functional, security, test, and documentation gates pass on re-execution; the only condition is the disclosed delegation limitation on G6. No CRITICAL or open HIGH findings remain.
+
+## Addendum — Post-audit remediation (2026-12-27)
+
+- SEC-03: fixed all 3 Ruff findings in scripts/ (unused imports/noqa); ruff now clean over src tests scripts.
+- SEC-05: docker-compose.yml — documented why plugins.security.disabled=true exists (zero-config single-node lab only), bound published dashboard/API ports to 127.0.0.1, indexer port remains unpublished. Compose still statically valid; Python lab path unchanged (75 tests pass).
+- Verification: pytest 75 passed; ruff clean (src tests scripts); bandit -r src clean; validate_compose OK. Docker runtime remains NOT VERIFIED (daemon unavailable) as originally disclosed.
+
