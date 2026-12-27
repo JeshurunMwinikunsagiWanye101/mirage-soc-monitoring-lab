@@ -115,6 +115,12 @@ Live HTTP verification (`python scripts/verify_api.py`, saved in `evidence/api-v
 
 Compose static validation (`python scripts/validate_compose.py`): **OK**, 4 reference services; containers **not built or started locally** (Docker daemon unavailable).
 
+### Screenshot — live SOC dashboard (container-verified)
+
+![SOC Operations Dashboard — KPIs, priority alert queue and severity breakdown rendered live from SQLite (36 events, 18 alerts)](docs/screenshots/soc-dashboard.png)
+
+*Genuine capture from the running `soc-lab-api` container after the demo scenario ingest (synthetic lab telemetry). Full evidence: `evidence/api-verification.txt`.*
+
 ## 7. Testing
 
 ```powershell
