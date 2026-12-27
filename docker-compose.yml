@@ -2,6 +2,14 @@
 # Docker daemon was NOT running in the build environment; no images were built
 # and no containers were executed locally. For local lab use, run directly with
 # Python + SQLite as documented in docs/SETUP.md.
+#
+# SECURITY (audit SEC-05): plugins.security.disabled=true below is REQUIRED only
+# for the zero-config single-node lab quickstart (no TLS/cert provisioning).
+# It is scoped to this isolated compose network: the indexer port (9200) is NOT
+# published, and host-published ports bind to 127.0.0.1 only. This file is a lab
+# reference, NOT a production configuration — for any shared/hosted use, enable
+# the OpenSearch security plugin with TLS + authentication and rotate all
+# default credentials first.
 version: "3.9"
 
 services:
@@ -40,7 +48,7 @@ services:
     container_name: mirage-wazuh-dashboard
     depends_on: [wazuh-indexer]
     ports:
-      - "5601:5601"
+      - "127.0.0.1:5601:5601"
     environment:
       - OPENSEARCH_HOSTS=https://wazuh-indexer:9200
     networks: [soc-lab]
@@ -50,7 +58,7 @@ services:
     container_name: mirage-soc-lab-api
     depends_on: [wazuh-indexer]
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
       - SOC_LAB_API_TOKEN=${SOC_LAB_API_TOKEN:-}
       - SOC_LAB_ADMIN_USERNAME=${SOC_LAB_ADMIN_USERNAME:-}
