@@ -1,5 +1,7 @@
 # Project 01 — Enterprise SOC Monitoring and Detection Lab
 
+[![CI](https://github.com/JeshurunMwinikunsagiWanye101/mirage-soc-monitoring-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/JeshurunMwinikunsagiWanye101/mirage-soc-monitoring-lab/actions/workflows/ci.yml)
+
 > **Mirage — Cybersecurity Analyst | SOC Operations | Digital Forensics | Detection Engineering | DevSecOps | Application Security**
 > Cyber Security student at the University of Mines and Technology (UMaT), Ghana; completed cybersecurity practical labs; **awaiting** NextPath Ghana certificate (not awarded).
 
@@ -112,6 +114,12 @@ The recorded demo (`evidence/demo-transcript.txt`) ingested **36 normalized even
 Live HTTP verification (`python scripts/verify_api.py`, saved in `evidence/api-verification.txt`): **16/16 checks passed** against `http://127.0.0.1:8765`, including HTML dashboard, alert queue, triage detail, MITRE coverage, scenarios, incidents, events, API JSON and 401 on unauthenticated mutation.
 
 Compose static validation (`python scripts/validate_compose.py`): **OK**, 4 reference services; containers **not built or started locally** (Docker daemon unavailable).
+
+### Screenshot — live SOC dashboard (container-verified)
+
+![SOC Operations Dashboard — KPIs, priority alert queue and severity breakdown rendered live from SQLite (36 events, 18 alerts)](docs/screenshots/soc-dashboard.png)
+
+*Genuine capture from the running `soc-lab-api` container after the demo scenario ingest (synthetic lab telemetry). Full evidence: `evidence/api-verification.txt`.*
 
 ## 7. Testing
 
