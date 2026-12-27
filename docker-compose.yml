@@ -3,15 +3,14 @@
 # and no containers were executed locally. For local lab use, run directly with
 # Python + SQLite as documented in docs/SETUP.md.
 #
-# SECURITY (audit SEC-05): plugins.security.disabled=true below is REQUIRED only
-# for the zero-config single-node lab quickstart (no TLS/cert provisioning).
-# It is scoped to this isolated compose network: the indexer port (9200) is NOT
-# published, and host-published ports bind to 127.0.0.1 only. This file is a lab
-# reference, NOT a production configuration — for any shared/hosted use, enable
-# the OpenSearch security plugin with TLS + authentication and rotate all
-# default credentials first.
-version: "3.9"
-
+# SECURITY (audit SEC-05): lab-only single-node stack. The indexer port (9200)
+# is NOT published and host-published ports bind to 127.0.0.1 only. The indexer
+# admin password below is a throwaway lab value (entrypoint-provisioned TLS);
+# rotate it before any shared use. This file is a lab reference, NOT a
+# production configuration.
+# Runtime note (2026-12-27): the security plugin must stay ENABLED for the
+# entrypoint to provision certificates — disabling it via env var is ignored
+# by the plugin init and crashes startup (verified in container logs).
 services:
   wazuh-indexer:
     image: wazuh/wazuh-indexer:4.9.2
@@ -19,7 +18,7 @@ services:
     environment:
       - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
       - discovery.type=single-node
-      - plugins.security.disabled=true
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=MirageLabAdmin!2026
     ulimits:
       memlock:
         soft: -1

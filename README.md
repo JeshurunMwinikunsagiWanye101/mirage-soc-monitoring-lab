@@ -113,7 +113,7 @@ The recorded demo (`evidence/demo-transcript.txt`) ingested **36 normalized even
 
 Live HTTP verification (`python scripts/verify_api.py`, saved in `evidence/api-verification.txt`): **16/16 checks passed** against `http://127.0.0.1:8765`, including HTML dashboard, alert queue, triage detail, MITRE coverage, scenarios, incidents, events, API JSON and 401 on unauthenticated mutation.
 
-Compose static validation (`python scripts/validate_compose.py`): **OK**, 4 reference services; containers **not built or started locally** (Docker daemon unavailable).
+Compose validation: `python scripts/validate_compose.py` **OK** (4 services). Runtime-verified 2026-12-27: `soc-lab-api` image builds and serves (health/dashboard 200, restart-safe); Wazuh indexer exits in security-SSL init in this Docker Desktop environment — exact evidence in `evidence/runtime-verification.txt`.
 
 ### Screenshot — live SOC dashboard (container-verified)
 
@@ -140,7 +140,7 @@ SOC L1 alert triage and escalation · Windows Sysmon & Security Event log analys
 
 ## 10. Limitations & Future Improvements
 
-The Docker daemon was **not running** in the build environment, so no Wazuh/container builds or scans were executed; `docker-compose.yml` is statically validated architecture reference only. No binary `.evtx` parsing, live agents, streaming correlation worker, IdP/MFA or real geolocation enrichment. No screenshots were captured; evidence consists of real command transcripts, generated reports and HTTP verification output. Full details: **[docs/LIMITATIONS.md](docs/LIMITATIONS.md)**.
+The `soc-lab-api` container runtime is verified (build/run/health/dashboard/restart; see `evidence/runtime-verification.txt` and the screenshot above), but the full Wazuh stack does not start in this Docker Desktop environment (indexer security-SSL `AccessControlException` on its generated cert, dashboard cascading) — `docker-compose.yml` remains a lab reference. No binary `.evtx` parsing, live agents, streaming correlation worker, IdP/MFA or real geolocation enrichment. Full details: **[docs/LIMITATIONS.md](docs/LIMITATIONS.md)**.
 
 ## 11. Screenshots & Demonstration Evidence
 

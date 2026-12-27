@@ -39,5 +39,5 @@ Use this software only on systems you own or are explicitly authorized to operat
 
 ## Post-audit compose hardening (SEC-05)
 
-The reference docker-compose.yml keeps plugins.security.disabled=true solely for the zero-config single-node lab (documented inline). It is scoped: the indexer port is not published and host ports bind to 127.0.0.1 only. It remains a lab reference, not a production configuration — enable the OpenSearch security plugin with TLS/authentication before any shared use.
+The reference docker-compose.yml is scoped for the single-node lab: the indexer port is not published and host ports bind to 127.0.0.1 only. Runtime-verified 2026-12-27 (`evidence/runtime-verification.txt`): the indexer security plugin must stay enabled for entrypoint cert provisioning (env-disable crashes init); it then fails reading its generated `indexer.pem` (`AccessControlException`) in this Docker Desktop environment — reproduced on fresh volumes. Treat the stack as a lab reference, not a production configuration; rotate the lab-only admin password before any shared use.
 
