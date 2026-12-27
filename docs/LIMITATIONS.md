@@ -2,15 +2,15 @@
 
 ## Honest Environment & Execution Limitations
 
-1. **Docker daemon not running:** Docker CLI is installed, but the Linux engine named pipe was unavailable in the build environment. `Dockerfile` and `docker-compose.yml` (Wazuh/Elasticsearch/OpenSearch-style reference stack) were authored and **statically validated** with `python scripts/validate_compose.py`; **no container images were built and no containers were executed locally**. All runtime evidence comes from direct Python 3.11 + SQLite + FastAPI execution on Windows.
+1. **Docker runtime partially verified (2026-12-27):** the `soc-lab-api` image builds and runs (health + dashboard 200, restart-safe — see `evidence/runtime-verification.txt`). The full Wazuh stack does **not** start in this Docker Desktop environment: `wazuh-indexer` exits in security-plugin SSL init (`AccessControlException` reading `/etc/wazuh-indexer/certs/indexer.pem`), reproducibly on fresh volumes, with the dashboard cascading down. Manager + API stay up. All other runtime evidence comes from direct Python 3.11 + SQLite + FastAPI execution.
 2. **No external SIEM/EDR integration:** Telemetry is synthetic JSONL / EVTX-style JSON / syslog-like text; there is no live Windows agent, Sysmon driver, Wazuh manager or syslog receiver. Parsers emulate common field names rather than handling binary `.evtx` files.
 3. **No real threat intelligence or geolocation DB:** "Impossible travel" uses a synthetic `geo_location` string in local telemetry, not MaxMind/ASN enrichment or real VPN detection.
 4. **No scheduled correlation engine:** Detections run at ingestion time over each batch plus recent historical context from SQLite; there is no background scheduler or streaming queue (e.g. Kafka/Celery).
 5. **Single-process local auth:** Analyst accounts are stored in the same SQLite database; session signing derives its key from `SOC_LAB_API_TOKEN`. There is no LDAP/OAuth/IdP integration, password rotation, MFA or account lockout.
 6. **SQLite concurrency:** Intended for a single local analyst/browser session. Write contention under many concurrent ingest requests is possible; a PostgreSQL/OpenSearch backend would be needed for enterprise scale.
-7. **Static Docker reference images:** `wazuh/*` image tags are written as architecture reference values and have not been pulled or verified; credentials and TLS in the compose stack are deliberately minimal and not production-hardened.
-8. **No screenshots:** No genuine UI screenshot was captured; live HTML rendering is verified by HTTP status and content assertions recorded in `evidence/api-verification.txt`. Screenshots are intentionally omitted rather than fabricated.
-9. **No `gh`, `trivy`, `bandit` or `ruff`:** These tools were not preinstalled; static checks performed here are PyYAML validation, pytest security tests, and manual secret grep. No SAST/container-image scan results are claimed.
+7. **Wazuh images pulled, indexer startup blocked:** `wazuh/*:4.9.2` images pull successfully, but the indexer cannot initialise its security SSL layer in this environment (exact error in `evidence/runtime-verification.txt`). The compose stack remains a lab reference with deliberately minimal credentials/TLS provisioning — not production-hardened.
+8. **Screenshots:** a genuine SOC dashboard screenshot captured from the running API container is in `docs/screenshots/soc-dashboard.png`; live HTML rendering is additionally verified by HTTP assertions in `evidence/api-verification.txt`.
+9. **Tooling scope:** PyYAML compose validation, pytest security tests, Bandit (`src`) and Ruff are run and recorded (see `evidence/`); no SAST/container-image scan is claimed for this repo (the portfolio's Trivy evidence lives in P04).
 
 ## Functional Limitations
 

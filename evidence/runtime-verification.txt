@@ -1,0 +1,32 @@
+P01 full-stack runtime verification attempt (2026-12-27, Docker Desktop, isolated lab only)
+
+Environment: Docker server 29.10.2, Compose v5.8.1. Synthetic data only.
+
+1. docker build -t mirage-soc-lab-api:readiness-check .
+   -> BUILD OK (python:3.11-slim base, pip installs from requirements.txt)
+2. docker run (standalone api, host port 127.0.0.1:8766):
+   GET /api/health -> 200 {"status":"ok","service":"mirage-soc-monitoring-lab","events":36,"alerts":18}
+   GET /          -> 200 dashboard HTML (see docs/screenshots/soc-dashboard.png)
+3. docker compose pull
+   -> wazuh/wazuh-indexer:4.9.2, wazuh/wazuh-manager:4.9.2, wazuh/wazuh-dashboard:4.9.2 pulled successfully
+4. docker compose up -d
+   -> soc-lab-api: Up; wazuh-manager: Up
+   -> wazuh-indexer: Exited (1) immediately, reproducibly (also after `down -v` fresh volumes):
+        OpenSearchSecurityException: Error while initializing transport SSL layer from PEM:
+        java.security.AccessControlException: access denied ("java.io.FilePermission"
+        "/etc/wazuh-indexer/certs/indexer.pem" "read")
+     First attempt (env plugins.security.disabled=true) crashed identically in security-plugin
+     SSL init — the env var is not honored by plugin init in this image. Second attempt
+     (security enabled + OPENSEARCH_INITIAL_ADMIN_PASSWORD for entrypoint provisioning)
+     failed with the same cert-read AccessControlException.
+   -> wazuh-dashboard: Exited (1) as a consequence (indexer unavailable).
+5. Inter-service: soc-lab-api healthy with seeded SQLite data regardless of indexer
+   (the Python lab path is independent of the Wazuh stack by design).
+6. Restart behaviour: docker compose restart soc-lab-api -> health 200 again
+   ({"events":36,"alerts":18}).
+7. Cleanup: docker compose down -v (containers, network, named volumes removed).
+   Host bind-mounted ./data retained (gitignored *.db).
+
+Conclusion: API container runtime VERIFIED (build/run/health/dashboard/restart).
+Full Wazuh stack runtime NOT VERIFIED — exact blocker above (indexer security-plugin
+cert permission), not a missing-image or licensing issue. No claim is made beyond this evidence.

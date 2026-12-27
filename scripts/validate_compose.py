@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def validate() -> int:
     compose_path = ROOT / "docker-compose.yml"
     data = yaml.safe_load(compose_path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict) or data.get("version") != "3.9":
+    # Modern Compose spec: top-level `version` is obsolete/ignored; require a
+    # mapping root (and reject a stale/incorrect version value if present).
+    if not isinstance(data, dict) or data.get("version", "3.9") != "3.9":
         print("FAIL: invalid compose root/version")
         return 1
     services = data.get("services")
@@ -24,7 +26,7 @@ def validate() -> int:
             print(f"FAIL: service {name} has no image or build section")
             return 1
     print(f"OK: {compose_path.name} statically valid ({len(services)} services: {', '.join(sorted(services))})")
-    print("NOTE: Docker daemon not running in build environment — containers were NOT built or started locally.")
+    print("NOTE: static validation only — see evidence/runtime-verification.txt for the 2026-12-27 runtime attempt.")
     return 0
 
 
